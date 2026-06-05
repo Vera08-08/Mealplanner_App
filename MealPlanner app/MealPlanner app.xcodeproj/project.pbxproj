@@ -1,0 +1,588 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		881AC6432F780CA70037FD55 /* MealPlanner_appApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AC6422F780CA70037FD55 /* MealPlanner_appApp.swift */; };
+		881AC6452F780CA70037FD55 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AC6442F780CA70037FD55 /* ContentView.swift */; };
+		881AC6472F780CAA0037FD55 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 881AC6462F780CAA0037FD55 /* Assets.xcassets */; };
+		881AC64A2F780CAA0037FD55 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 881AC6492F780CAA0037FD55 /* Preview Assets.xcassets */; };
+		881AC6542F780CAB0037FD55 /* MealPlanner_appTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AC6532F780CAB0037FD55 /* MealPlanner_appTests.swift */; };
+		881AC65E2F780CAB0037FD55 /* MealPlanner_appUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AC65D2F780CAB0037FD55 /* MealPlanner_appUITests.swift */; };
+		881AC6602F780CAB0037FD55 /* MealPlanner_appUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881AC65F2F780CAB0037FD55 /* MealPlanner_appUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		881AC6502F780CAB0037FD55 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881AC6372F780CA70037FD55 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 881AC63E2F780CA70037FD55;
+			remoteInfo = "MealPlanner app";
+		};
+		881AC65A2F780CAB0037FD55 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 881AC6372F780CA70037FD55 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 881AC63E2F780CA70037FD55;
+			remoteInfo = "MealPlanner app";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		881AC63F2F780CA70037FD55 /* MealPlanner app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "MealPlanner app.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		881AC6422F780CA70037FD55 /* MealPlanner_appApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanner_appApp.swift; sourceTree = "<group>"; };
+		881AC6442F780CA70037FD55 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		881AC6462F780CAA0037FD55 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		881AC6492F780CAA0037FD55 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		881AC64F2F780CAB0037FD55 /* MealPlanner appTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MealPlanner appTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		881AC6532F780CAB0037FD55 /* MealPlanner_appTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanner_appTests.swift; sourceTree = "<group>"; };
+		881AC6592F780CAB0037FD55 /* MealPlanner appUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "MealPlanner appUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		881AC65D2F780CAB0037FD55 /* MealPlanner_appUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanner_appUITests.swift; sourceTree = "<group>"; };
+		881AC65F2F780CAB0037FD55 /* MealPlanner_appUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MealPlanner_appUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		881AC63C2F780CA70037FD55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC64C2F780CAB0037FD55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC6562F780CAB0037FD55 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		881AC6362F780CA70037FD55 = {
+			isa = PBXGroup;
+			children = (
+				881AC6412F780CA70037FD55 /* MealPlanner app */,
+				881AC6522F780CAB0037FD55 /* MealPlanner appTests */,
+				881AC65C2F780CAB0037FD55 /* MealPlanner appUITests */,
+				881AC6402F780CA70037FD55 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		881AC6402F780CA70037FD55 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				881AC63F2F780CA70037FD55 /* MealPlanner app.app */,
+				881AC64F2F780CAB0037FD55 /* MealPlanner appTests.xctest */,
+				881AC6592F780CAB0037FD55 /* MealPlanner appUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		881AC6412F780CA70037FD55 /* MealPlanner app */ = {
+			isa = PBXGroup;
+			children = (
+				881AC6422F780CA70037FD55 /* MealPlanner_appApp.swift */,
+				881AC6442F780CA70037FD55 /* ContentView.swift */,
+				881AC6462F780CAA0037FD55 /* Assets.xcassets */,
+				881AC6482F780CAA0037FD55 /* Preview Content */,
+			);
+			path = "MealPlanner app";
+			sourceTree = "<group>";
+		};
+		881AC6482F780CAA0037FD55 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				881AC6492F780CAA0037FD55 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		881AC6522F780CAB0037FD55 /* MealPlanner appTests */ = {
+			isa = PBXGroup;
+			children = (
+				881AC6532F780CAB0037FD55 /* MealPlanner_appTests.swift */,
+			);
+			path = "MealPlanner appTests";
+			sourceTree = "<group>";
+		};
+		881AC65C2F780CAB0037FD55 /* MealPlanner appUITests */ = {
+			isa = PBXGroup;
+			children = (
+				881AC65D2F780CAB0037FD55 /* MealPlanner_appUITests.swift */,
+				881AC65F2F780CAB0037FD55 /* MealPlanner_appUITestsLaunchTests.swift */,
+			);
+			path = "MealPlanner appUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		881AC63E2F780CA70037FD55 /* MealPlanner app */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881AC6632F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner app" */;
+			buildPhases = (
+				881AC63B2F780CA70037FD55 /* Sources */,
+				881AC63C2F780CA70037FD55 /* Frameworks */,
+				881AC63D2F780CA70037FD55 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "MealPlanner app";
+			productName = "MealPlanner app";
+			productReference = 881AC63F2F780CA70037FD55 /* MealPlanner app.app */;
+			productType = "com.apple.product-type.application";
+		};
+		881AC64E2F780CAB0037FD55 /* MealPlanner appTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881AC6662F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner appTests" */;
+			buildPhases = (
+				881AC64B2F780CAB0037FD55 /* Sources */,
+				881AC64C2F780CAB0037FD55 /* Frameworks */,
+				881AC64D2F780CAB0037FD55 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				881AC6512F780CAB0037FD55 /* PBXTargetDependency */,
+			);
+			name = "MealPlanner appTests";
+			productName = "MealPlanner appTests";
+			productReference = 881AC64F2F780CAB0037FD55 /* MealPlanner appTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		881AC6582F780CAB0037FD55 /* MealPlanner appUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 881AC6692F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner appUITests" */;
+			buildPhases = (
+				881AC6552F780CAB0037FD55 /* Sources */,
+				881AC6562F780CAB0037FD55 /* Frameworks */,
+				881AC6572F780CAB0037FD55 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				881AC65B2F780CAB0037FD55 /* PBXTargetDependency */,
+			);
+			name = "MealPlanner appUITests";
+			productName = "MealPlanner appUITests";
+			productReference = 881AC6592F780CAB0037FD55 /* MealPlanner appUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		881AC6372F780CA70037FD55 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1430;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					881AC63E2F780CA70037FD55 = {
+						CreatedOnToolsVersion = 14.3.1;
+					};
+					881AC64E2F780CAB0037FD55 = {
+						CreatedOnToolsVersion = 14.3.1;
+						TestTargetID = 881AC63E2F780CA70037FD55;
+					};
+					881AC6582F780CAB0037FD55 = {
+						CreatedOnToolsVersion = 14.3.1;
+						TestTargetID = 881AC63E2F780CA70037FD55;
+					};
+				};
+			};
+			buildConfigurationList = 881AC63A2F780CA70037FD55 /* Build configuration list for PBXProject "MealPlanner app" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 881AC6362F780CA70037FD55;
+			productRefGroup = 881AC6402F780CA70037FD55 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				881AC63E2F780CA70037FD55 /* MealPlanner app */,
+				881AC64E2F780CAB0037FD55 /* MealPlanner appTests */,
+				881AC6582F780CAB0037FD55 /* MealPlanner appUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		881AC63D2F780CA70037FD55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				881AC64A2F780CAA0037FD55 /* Preview Assets.xcassets in Resources */,
+				881AC6472F780CAA0037FD55 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC64D2F780CAB0037FD55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC6572F780CAB0037FD55 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		881AC63B2F780CA70037FD55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				881AC6452F780CA70037FD55 /* ContentView.swift in Sources */,
+				881AC6432F780CA70037FD55 /* MealPlanner_appApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC64B2F780CAB0037FD55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				881AC6542F780CAB0037FD55 /* MealPlanner_appTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		881AC6552F780CAB0037FD55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				881AC6602F780CAB0037FD55 /* MealPlanner_appUITestsLaunchTests.swift in Sources */,
+				881AC65E2F780CAB0037FD55 /* MealPlanner_appUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		881AC6512F780CAB0037FD55 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 881AC63E2F780CA70037FD55 /* MealPlanner app */;
+			targetProxy = 881AC6502F780CAB0037FD55 /* PBXContainerItemProxy */;
+		};
+		881AC65B2F780CAB0037FD55 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 881AC63E2F780CA70037FD55 /* MealPlanner app */;
+			targetProxy = 881AC65A2F780CAB0037FD55 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		881AC6612F780CAB0037FD55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		881AC6622F780CAB0037FD55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		881AC6642F780CAB0037FD55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MealPlanner app/Preview Content\"";
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		881AC6652F780CAB0037FD55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"MealPlanner app/Preview Content\"";
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-app";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		881AC6672F780CAB0037FD55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-appTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealPlanner app.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MealPlanner app";
+			};
+			name = Debug;
+		};
+		881AC6682F780CAB0037FD55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-appTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MealPlanner app.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MealPlanner app";
+			};
+			name = Release;
+		};
+		881AC66A2F780CAB0037FD55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-appUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "MealPlanner app";
+			};
+			name = Debug;
+		};
+		881AC66B2F780CAB0037FD55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = U247K9L29Y;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "vera.MealPlanner-appUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "MealPlanner app";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		881AC63A2F780CA70037FD55 /* Build configuration list for PBXProject "MealPlanner app" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881AC6612F780CAB0037FD55 /* Debug */,
+				881AC6622F780CAB0037FD55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881AC6632F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner app" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881AC6642F780CAB0037FD55 /* Debug */,
+				881AC6652F780CAB0037FD55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881AC6662F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner appTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881AC6672F780CAB0037FD55 /* Debug */,
+				881AC6682F780CAB0037FD55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		881AC6692F780CAB0037FD55 /* Build configuration list for PBXNativeTarget "MealPlanner appUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				881AC66A2F780CAB0037FD55 /* Debug */,
+				881AC66B2F780CAB0037FD55 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 881AC6372F780CA70037FD55 /* Project object */;
+}
