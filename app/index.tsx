@@ -16,6 +16,7 @@ import {
 import { Backdrop } from "@/components/Screen";
 import { Colors, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
+import { errorMessage } from "@/lib/api";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -57,8 +58,8 @@ export default function AuthScreen() {
       // On success the <Redirect> above sends the user on.
       if (isSignUp) await signUp(name.trim(), email.trim(), password);
       else await signIn(email.trim(), password);
-    } catch {
-      setError("Something went wrong. Please try again.");
+    } catch (e) {
+      setError(errorMessage(e));
     } finally {
       setLoading(false);
     }

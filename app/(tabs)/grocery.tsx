@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useRouter } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 import { Card, IconButton, Screen } from "@/components/Screen";
@@ -27,11 +27,14 @@ const CATEGORY_STYLE: Record<GroceryCategory, { icon: IconName; fg: string; bg: 
 export default function GroceryScreen() {
   const router = useRouter();
   const { plan } = usePlan();
-  const { isChecked, toggle, clearChecked, customItems, addCustom, removeCustom } = useGrocery();
+  const { isChecked, toggle, clearChecked, customItems, addCustom, removeCustom, viewWeek } = useGrocery();
 
   const thisWeek = startOfWeek(new Date());
   const [weekStart, setWeekStart] = useState(thisWeek);
   const weekKey = toDateKey(weekStart);
+  useEffect(() => {
+    viewWeek(weekKey);
+  }, [weekKey, viewWeek]);
   const weekOffset = Math.round((weekStart.getTime() - thisWeek.getTime()) / (7 * 86400000));
   const weekName = weekOffset === 0 ? "This week" : weekOffset === 1 ? "Next week" : weekOffset === -1 ? "Last week" : formatWeekRange(weekStart);
 

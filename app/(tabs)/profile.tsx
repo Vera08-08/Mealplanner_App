@@ -6,6 +6,7 @@ import { Card, Screen } from "@/components/Screen";
 import { Colors, MIN_TAP, Radius, Tints, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
 import { usePlan } from "@/context/PlanContext";
+import { useSync } from "@/context/SyncContext";
 import { weekStats } from "@/lib/nutrition";
 
 const GOAL_LABEL = { lose: "Lose weight", muscle: "Build muscle", healthy: "Eat healthier" };
@@ -16,6 +17,7 @@ type IconName = keyof typeof Ionicons.glyphMap;
 export default function ProfileScreen() {
   const { user, profile, signOut } = useApp();
   const { plan } = usePlan();
+  const sync = useSync();
   if (!user || !profile) return null;
 
   const stats = weekStats(plan, new Date());
@@ -55,6 +57,22 @@ export default function ProfileScreen() {
           </View>
         ))}
       </Card>
+
+      {/* Sync status */}
+      <View style={styles.syncRow} accessibilityLiveRegion="polite">
+        <Ionicons
+          name={sync.status === "synced" ? "cloud-done-outline" : sync.status === "syncing" ? "sync-outline" : "cloud-offline-outline"}
+          size={18}
+          color={sync.status === "offline" ? Colors.accent : Colors.textMuted}
+        />
+        <Text style={styles.syncText}>
+          {sync.status === "synced"
+            ? "All changes saved to your account"
+            : sync.status === "syncing"
+              ? "Saving changes…"
+              : `Offline: ${sync.pending} ${sync.pending === 1 ? "change" : "changes"} will sync when you're back online`}
+        </Text>
+      </View>
 
       {/* Signing out clears the user; the tabs layout then redirects to login. */}
       <TouchableOpacity style={styles.signOut} onPress={signOut} accessibilityRole="button">
@@ -97,6 +115,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 14, gap: 12 },
   rowDivider: { borderTopWidth: 1, borderTopColor: Colors.border },
   value: { fontSize: 15, fontWeight: "700", color: Colors.text, flexShrink: 1, textAlign: "right" },
+  syncRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, paddingHorizontal: 4 },
+  syncText: { ...Type.label, flex: 1 },
   signOut: {
     marginTop: 24,
     minHeight: MIN_TAP + 6,

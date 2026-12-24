@@ -22,7 +22,8 @@ export type AppOptions = {
 export function createApp({ db, jwtSecret, corsOrigins = [], bcryptRounds = 12, authAttemptsPer15Min = 20 }: AppOptions) {
   const app = express();
   app.disable("x-powered-by");
-  app.use(helmet());
+  // JSON API used cross-origin by the Expo web build, so allow cross-origin reads.
+  app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({ origin: corsOrigins }));
   app.use(express.json({ limit: "100kb" }));
 

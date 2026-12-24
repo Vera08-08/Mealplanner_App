@@ -1,5 +1,8 @@
-import React, { createContext, useContext, useMemo } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { AppState } from "react-native";
 
+import { ApiError, apiRequest } from "@/lib/api";
+import { loadToken, saveToken } from "@/lib/secureToken";
 import { usePersistentState } from "@/lib/storage";
 
 export type Goal = "lose" | "muscle" | "healthy";
@@ -21,59 +24,165 @@ export const DEFAULT_CALORIES: Record<Goal, number> = {
   healthy: 2200,
 };
 
-type AppState = {
-  /** False until the saved session has been read from the device. */
+type AppContextValue = {
+  /** False until the saved session and token have been read from the device. */
   ready: boolean;
   user: User | null;
   profile: Profile | null;
+  /** JWT for API calls; null when signed out. */
+  token: string | null;
+  /** Throws ApiError / NetworkError with a user-facing message on failure. */
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => void;
   completeOnboarding: (profile: Profile) => void;
 };
 
-/** Accounts that have signed in on this device, keyed by lower-case email. */
-type LocalAccounts = Record<string, { name: string; email: string; profile: Profile | null }>;
+/** Offline copy of each account that has signed in on this device, keyed by lower-case email. */
+type CachedAccount = {
+  name: string;
+  email: string;
+  profile: Profile | null;
+  /** Profile changed on the device and not yet saved to the server. */
+  profileDirty?: boolean;
+};
 
-const AppContext = createContext<AppState | null>(null);
+type AuthResponse = { token: string; user: { id: number; name: string; email: string }; profile: Profile | null };
+type MeResponse = Omit<AuthResponse, "token">;
+
+const AppContext = createContext<AppContextValue | null>(null);
 
 const normalise = (email: string) => email.trim().toLowerCase();
 
-// TODO(backend, weeks 2–3): replace these local stubs with calls to the
-// Express API (JWT auth, bcrypt). There is no password check yet: any password
-// signs in. Profiles are kept on the device per account so they survive
-// restarts and sign-out (FR1, FR2).
+// FR1, FR2: accounts and the onboarding profile, backed by the API (JWT auth).
+// The profile is cached on the device so the app opens offline.
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [accounts, setAccounts, accountsReady] = usePersistentState<LocalAccounts>("accounts", {});
+  const [accounts, setAccounts, accountsReady] = usePersistentState<Record<string, CachedAccount>>("accounts", {});
   const [sessionEmail, setSessionEmail, sessionReady] = usePersistentState<string | null>("session", null);
+  const [token, setToken] = useState<string | null>(null);
+  const [tokenReady, setTokenReady] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
 
-  const account = sessionEmail ? accounts[sessionEmail] : undefined;
+  useEffect(() => {
+    loadToken().then((t) => {
+      setToken(t);
+      setTokenReady(true);
+    });
+  }, []);
 
-  const value = useMemo<AppState>(
+  // Retry background work (profile upload) when the app comes back to the foreground.
+  useEffect(() => {
+    const sub = AppState.addEventListener("change", (s) => s === "active" && setRetryTick((n) => n + 1));
+    return () => sub.remove();
+  }, []);
+
+  const ready = accountsReady && sessionReady && tokenReady;
+  // A session without a token (e.g. from before the API existed) counts as signed out.
+  const account = sessionEmail && token ? accounts[sessionEmail] : undefined;
+
+  const signOut = useCallback(() => {
+    saveToken(null);
+    setToken(null);
+    setSessionEmail(null);
+  }, [setSessionEmail]);
+
+  const startSession = useCallback(
+    async (res: AuthResponse) => {
+      const key = normalise(res.user.email);
+      await saveToken(res.token);
+      setAccounts((a) => {
+        const cached = a[key];
+        // Keep a profile made offline that the server hasn't seen yet.
+        const keepLocal = cached?.profileDirty && cached.profile;
+        return {
+          ...a,
+          [key]: {
+            name: res.user.name,
+            email: res.user.email,
+            profile: keepLocal ? cached.profile : res.profile,
+            profileDirty: !!keepLocal,
+          },
+        };
+      });
+      setSessionEmail(key);
+      setToken(res.token);
+    },
+    [setAccounts, setSessionEmail],
+  );
+
+  // Refresh name and profile from the server once per sign-in / app start.
+  useEffect(() => {
+    if (!ready || !token || !sessionEmail) return;
+    let cancelled = false;
+    apiRequest<MeResponse>("GET", "/me", { token })
+      .then((me) => {
+        if (cancelled) return;
+        setAccounts((a) => {
+          const cached = a[sessionEmail];
+          return {
+            ...a,
+            [sessionEmail]: {
+              name: me.user.name,
+              email: me.user.email,
+              profile: cached?.profileDirty ? cached.profile : (me.profile ?? cached?.profile ?? null),
+              profileDirty: cached?.profileDirty,
+            },
+          };
+        });
+      })
+      .catch((e) => {
+        if (!cancelled && e instanceof ApiError && e.status === 401) signOut();
+        // Offline: keep using the cached profile.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [ready, token, sessionEmail, setAccounts, signOut]);
+
+  // Upload a profile changed on the device.
+  const dirtyProfile = account?.profileDirty ? account.profile : null;
+  useEffect(() => {
+    if (!token || !sessionEmail || !dirtyProfile) return;
+    let cancelled = false;
+    apiRequest("PUT", "/profile", { token, body: dirtyProfile })
+      .then(() => {
+        if (cancelled) return;
+        setAccounts((a) =>
+          a[sessionEmail]?.profile === dirtyProfile ? { ...a, [sessionEmail]: { ...a[sessionEmail], profileDirty: false } } : a,
+        );
+      })
+      .catch((e) => {
+        if (cancelled || !(e instanceof ApiError)) return; // offline: retry later
+        if (e.status === 401) signOut();
+        else if (e.status < 500) {
+          console.warn("Server rejected the profile", e.message);
+          setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profileDirty: false } }));
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [token, sessionEmail, dirtyProfile, retryTick, setAccounts, signOut]);
+
+  const value = useMemo<AppContextValue>(
     () => ({
-      ready: accountsReady && sessionReady,
+      ready,
       user: account ? { name: account.name, email: account.email } : null,
       profile: account?.profile ?? null,
-      signIn: async (email) => {
-        const key = normalise(email);
-        // Returning account: keep its name and profile. New on this device: start fresh.
-        setAccounts((a) =>
-          a[key] ? a : { ...a, [key]: { name: email.trim().split("@")[0], email: email.trim(), profile: null } },
-        );
-        setSessionEmail(key);
+      token: account ? token : null,
+      signIn: async (email, password) => {
+        await startSession(await apiRequest<AuthResponse>("POST", "/auth/login", { body: { email, password } }));
       },
-      signUp: async (name, email) => {
-        const key = normalise(email);
-        setAccounts((a) => ({ ...a, [key]: { name, email: email.trim(), profile: null } }));
-        setSessionEmail(key);
+      signUp: async (name, email, password) => {
+        await startSession(await apiRequest<AuthResponse>("POST", "/auth/register", { body: { name, email, password } }));
       },
-      signOut: () => setSessionEmail(null),
+      signOut,
       completeOnboarding: (profile) => {
         if (!sessionEmail) return;
-        setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profile } }));
+        setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profile, profileDirty: true } }));
       },
     }),
-    [accountsReady, sessionReady, account, sessionEmail, setAccounts, setSessionEmail],
+    [ready, account, token, sessionEmail, startSession, signOut, setAccounts],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
