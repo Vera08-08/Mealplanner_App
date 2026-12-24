@@ -17,11 +17,16 @@ export type AppOptions = {
   bcryptRounds?: number;
   /** Max login/register attempts per IP per 15 minutes. */
   authAttemptsPer15Min?: number;
+  /** Proxies in front of the API; see Config.trustProxy. */
+  trustProxy?: number;
 };
 
-export function createApp({ db, jwtSecret, corsOrigins = [], bcryptRounds = 12, authAttemptsPer15Min = 20 }: AppOptions) {
+export function createApp({ db, jwtSecret, corsOrigins = [], bcryptRounds = 12, authAttemptsPer15Min = 20, trustProxy = 0 }: AppOptions) {
   const app = express();
   app.disable("x-powered-by");
+  // Behind a host's load balancer every request comes from the proxy's IP; trusting
+  // that many hops makes req.ip (and so the login rate limit) per real client.
+  if (trustProxy) app.set("trust proxy", trustProxy);
   // JSON API used cross-origin by the Expo web build, so allow cross-origin reads.
   app.use(helmet({ crossOriginResourcePolicy: { policy: "cross-origin" } }));
   app.use(cors({ origin: corsOrigins }));

@@ -5,6 +5,11 @@ import { Platform } from "react-native";
 
 const API_PORT = 4000;
 const TIMEOUT_MS = 10_000;
+/**
+ * For sign-in and sign-up, which can't be queued for later. A free-tier host
+ * puts the API to sleep when idle and waking it can take most of a minute.
+ */
+export const SLOW_TIMEOUT_MS = 70_000;
 
 /**
  * Where the API lives. Set EXPO_PUBLIC_API_URL to override (e.g. a deployed
@@ -43,10 +48,10 @@ export type Method = "GET" | "POST" | "PUT" | "DELETE";
 export async function apiRequest<T = unknown>(
   method: Method,
   path: string,
-  { body, token }: { body?: unknown; token?: string | null } = {},
+  { body, token, timeoutMs = TIMEOUT_MS }: { body?: unknown; token?: string | null; timeoutMs?: number } = {},
 ): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   let res: Response;
   try {
     res = await fetch(API_URL + path, {

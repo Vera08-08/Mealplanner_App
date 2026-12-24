@@ -8,7 +8,7 @@ const pool = createPool(config.databaseUrl);
 
 await migrate(pool, console.log);
 
-const app = createApp({ db: pool, jwtSecret: config.jwtSecret, corsOrigins: config.corsOrigins });
+const app = createApp({ db: pool, jwtSecret: config.jwtSecret, corsOrigins: config.corsOrigins, trustProxy: config.trustProxy });
 
 // 0.0.0.0 so a phone on the same Wi-Fi can reach the API during development.
 const server = app.listen(config.port, "0.0.0.0", () => {

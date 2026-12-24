@@ -1,35 +1,63 @@
-# Welcome to your Expo app 👋
+# NOURISH
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A meal planner for people with a fitness or diet goal. You set your goal, diet and meals per day, plan the week from a recipe library, track calories and macros, and get a grocery list built from your plan. It works offline and syncs to your account when you're back online.
 
-## Get started
+Runs on Android, iOS and the web from one codebase.
 
-1. Install dependencies
+## Features
+
+- **Onboarding:** goal (lose weight, build muscle, eat healthy), diet (none, vegetarian, vegan, low carb), meals per day, with a suggested daily calorie target.
+- **Weekly planner:** breakfast, lunch, dinner and snack slots per day, filled from recipes or your own meals. Swap, remove (with Undo) and step through the weeks.
+- **Nutrition:** calories left today, protein, carbs and fat against your targets, by meal, and a chart of the week.
+- **Recipes:** search, filter by tag (High Protein, Low Carb, Vegan, Quick), see the ingredients and steps, add to any day.
+- **Grocery list:** built from the week's plan, with amounts combined and grouped by aisle. Tick items off and add your own.
+- **Profile:** weekly stats and streak, editing your goal and targets, sync status.
+- **Reminders and notifications:** a reminder for each meal at a time you choose, plus a notification centre with an unread badge.
+- **Accounts and sync:** every change is saved on the device first and sent to the server when there's a connection, so sign in on another device and your plan is there.
+
+## How it's built
+
+| Part | Stack | Folder |
+|---|---|---|
+| App | React Native with Expo SDK 54, expo-router, TypeScript | `app/`, `components/`, `context/`, `lib/`, `data/` |
+| API | Node.js, Express 5, Zod validation, JWT auth, bcrypt passwords | `server/` |
+| Database | PostgreSQL 18 (Docker locally) | `server/src/migrations/` |
+
+**App folders:**
+- `app/` holds the screens. File names are routes, e.g. `app/(tabs)/planner.tsx` is the Planner tab.
+- `context/` holds app state: the account (`AppContext`), the sync queue (`SyncContext`), plan, grocery list and notifications.
+- `lib/` holds the logic with no UI: nutrition maths, grocery list building, reminder scheduling, storage, and the API client.
+- `data/recipes.ts` is the recipe library.
+- `constants/theme.ts` holds the colours, type sizes and spacing.
+
+**Offline sync:** every change is applied on the device and added to a queue saved on the device, which survives restarts. The queue is sent in order whenever the API can be reached, retrying every 15 seconds and when the app comes back to the foreground. When several changes are waiting for the same item, only the latest is sent. Data is only downloaded from the server when nothing is waiting to upload, so a download can never overwrite a change you haven't synced yet.
+
+## Running it locally
+
+You need Node.js 20 or later and Docker Desktop.
+
+1. Set up and start the API. The first time, follow [server/README.md](server/README.md) to create `server/.env` and start the database. After that:
+
+   ```bash
+   npm --prefix server run dev
+   ```
+
+2. In another terminal, start the app:
 
    ```bash
    npm install
-   ```
-
-2. Start the app
-
-   ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+   Press `w` for the web version, or scan the QR code with Expo Go on a phone that's on the same Wi-Fi. The app finds the API on port 4000 of the same computer. To use a different API, set `EXPO_PUBLIC_API_URL`, e.g. `EXPO_PUBLIC_API_URL=https://nourish-api.onrender.com/api npx expo start`.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Meal reminders are local notifications, so they need a phone (Expo Go or an installed build). The web version shows them only in the in-app notification centre.
 
 ## Testing
 
 | Command | What it checks | Needs |
 | --- | --- | --- |
-| `npm test` | Unit tests in `test/unit/`: dates, nutrition maths, grocery list building, reminder scheduling, recipe data, and the offline sync queue | Nothing |
+| `npm test` | Unit tests in `test/unit/`: dates, nutrition maths, grocery list building, reminder scheduling, recipe data, the API client and the offline sync queue | Nothing |
 | `npm run test:server` | API tests in `server/test/`, run against an in-memory Postgres | Nothing |
 | `npm run test:e2e` | Browser tests in `e2e/` that click through the web app against the real API and database: sign-up, sync, second device, offline queue, reminders, toasts, profile editing | The three services below, plus Google Chrome |
 | `npm run test:all` | All three in turn | As above |
@@ -47,26 +75,6 @@ npx expo start --web           # app on :8081
 - Test accounts use `e2e-…@example.com` and are deleted after each run.
 - When a test fails, a screenshot is saved in `e2e/screenshots/`.
 
-## Get a fresh project
+## Deploying
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+The API, the database and the web version deploy to Render from `render.yaml`. Android and iOS builds are made with EAS Build from `eas.json`. Step by step: [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

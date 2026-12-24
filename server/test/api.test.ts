@@ -3,6 +3,7 @@ import request from "supertest";
 import { beforeAll, describe, expect, it } from "vitest";
 
 import { createApp } from "../src/app.js";
+import { loadConfig } from "../src/config.js";
 import type { Db } from "../src/db.js";
 import { migrate } from "../src/migrate.js";
 
@@ -207,5 +208,40 @@ describe("rate limiting", () => {
     const blocked = await attempt();
     expect(blocked.status).toBe(429);
     expect(blocked.body.error).toMatch(/Too many attempts/);
+  });
+
+  it("behind a proxy, limits each client separately", async () => {
+    const mem = newDb();
+    const { Pool } = mem.adapters.createPg();
+    const db = new Pool() as unknown as Db;
+    await migrate(db);
+    const app = createApp({ db, jwtSecret: "test-secret-".repeat(4), bcryptRounds: 4, authAttemptsPer15Min: 2, trustProxy: 1 });
+    const attempt = (ip: string) =>
+      request(app).post("/api/auth/login").set("X-Forwarded-For", ip).send({ email: "x@example.com", password: "password123" });
+    for (let i = 0; i < 2; i++) expect((await attempt("203.0.113.1")).status).toBe(401);
+    expect((await attempt("203.0.113.1")).status).toBe(429);
+    expect((await attempt("203.0.113.2")).status).toBe(401); // a different user is not blocked
+  });
+});
+
+describe("config", () => {
+  const base = { DATABASE_URL: "postgres://u:p@localhost/db", JWT_SECRET: "x".repeat(32) };
+
+  it("reads settings with sensible defaults", () => {
+    expect(loadConfig({ ...base })).toEqual({
+      port: 4000,
+      databaseUrl: base.DATABASE_URL,
+      jwtSecret: base.JWT_SECRET,
+      corsOrigins: [],
+      trustProxy: 0,
+    });
+    const c = loadConfig({ ...base, PORT: "10000", CORS_ORIGINS: "https://a.example, https://b.example", TRUST_PROXY: "1" });
+    expect(c).toMatchObject({ port: 10000, corsOrigins: ["https://a.example", "https://b.example"], trustProxy: 1 });
+  });
+
+  it("refuses to start with missing or placeholder secrets", () => {
+    expect(() => loadConfig({})).toThrow(/DATABASE_URL[\s\S]*JWT_SECRET/);
+    expect(() => loadConfig({ ...base, JWT_SECRET: "short" })).toThrow(/at least 32/);
+    expect(() => loadConfig({ ...base, TRUST_PROXY: "yes" })).toThrow(/TRUST_PROXY/);
   });
 });

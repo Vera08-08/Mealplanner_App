@@ -45,10 +45,33 @@ The database runs in Docker, separately from any PostgreSQL already installed on
 | Command | What it does |
 |---|---|
 | `npm run dev` | Starts the API and restarts it when files change |
-| `npm start` | Starts the API |
+| `npm run build` | Compiles to `dist/` for production |
+| `npm start` | Starts the compiled API (run `npm run build` first) |
 | `npm run migrate` | Applies any new `src/migrations/*.sql` files |
 | `npm test` | Runs the API tests against an in-memory Postgres (no database needed) |
 | `npm run typecheck` | Type-checks the code |
+
+## Deploying
+
+The API ships as a Docker image (`Dockerfile`). It applies new migrations when it starts, then serves. It reads these settings from the environment:
+
+| Variable | Meaning |
+|---|---|
+| `DATABASE_URL` | Postgres connection string |
+| `JWT_SECRET` | Random string, at least 32 characters. Keep it secret. Changing it signs everyone out. |
+| `PORT` | Port to listen on (default 4000; hosts usually set it) |
+| `CORS_ORIGINS` | Comma-separated addresses of the web app allowed to call the API. Native apps don't need this. |
+| `TRUST_PROXY` | Number of proxies in front of the API: `1` on Render and similar hosts, so the login rate limit applies to each real client, not to the host's proxy |
+
+To try the production image locally against the Docker database:
+
+```bash
+docker build -t nourish-api .
+docker run --rm -p 4100:4100 --env-file .env -e PORT=4100 \
+  -e DATABASE_URL="$(grep ^DATABASE_URL= .env | cut -d= -f2- | sed 's/@localhost:/@host.docker.internal:/')" nourish-api
+```
+
+The full walkthrough for Render, the web app and the phone apps is in [../docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md).
 
 ## API
 

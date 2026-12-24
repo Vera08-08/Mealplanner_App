@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AppState } from "react-native";
 
-import { ApiError, apiRequest } from "@/lib/api";
+import { ApiError, apiRequest, SLOW_TIMEOUT_MS } from "@/lib/api";
 import { loadToken, saveToken } from "@/lib/secureToken";
 import { usePersistentState } from "@/lib/storage";
 
@@ -173,10 +173,12 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       profile: account?.profile ?? null,
       token: account ? token : null,
       signIn: async (email, password) => {
-        await startSession(await apiRequest<AuthResponse>("POST", "/auth/login", { body: { email, password } }));
+        const body = { email, password };
+        await startSession(await apiRequest<AuthResponse>("POST", "/auth/login", { body, timeoutMs: SLOW_TIMEOUT_MS }));
       },
       signUp: async (name, email, password) => {
-        await startSession(await apiRequest<AuthResponse>("POST", "/auth/register", { body: { name, email, password } }));
+        const body = { name, email, password };
+        await startSession(await apiRequest<AuthResponse>("POST", "/auth/register", { body, timeoutMs: SLOW_TIMEOUT_MS }));
       },
       signOut,
       completeOnboarding: (profile) => {

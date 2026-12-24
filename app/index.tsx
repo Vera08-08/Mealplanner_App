@@ -30,6 +30,7 @@ export default function AuthScreen() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [slow, setSlow] = useState(false);
 
   if (user) return <Redirect href={profile ? "/planner" : "/onboarding"} />;
 
@@ -54,6 +55,8 @@ export default function AuthScreen() {
     if (problem) return setError(problem);
     setError("");
     setLoading(true);
+    // The hosted API sleeps when idle; explain a long wait instead of just spinning.
+    const slowTimer = setTimeout(() => setSlow(true), 5000);
     try {
       // On success the <Redirect> above sends the user on.
       if (isSignUp) await signUp(name.trim(), email.trim(), password);
@@ -61,6 +64,8 @@ export default function AuthScreen() {
     } catch (e) {
       setError(errorMessage(e));
     } finally {
+      clearTimeout(slowTimer);
+      setSlow(false);
       setLoading(false);
     }
   };
@@ -119,6 +124,11 @@ export default function AuthScreen() {
         />
 
         {!!error && <Text style={styles.error}>{error}</Text>}
+        {loading && slow && (
+          <Text style={styles.slow} accessibilityLiveRegion="polite">
+            Waking up the server. This can take up to a minute the first time.
+          </Text>
+        )}
 
         <TouchableOpacity
           style={[styles.button, loading && { opacity: 0.6 }]}
@@ -201,6 +211,7 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   error: { color: Colors.danger, marginTop: 12, fontWeight: "600" },
+  slow: { color: Colors.textMuted, marginTop: 12, lineHeight: 20 },
   button: {
     backgroundColor: Colors.primary,
     minHeight: 54,
