@@ -1,15 +1,40 @@
 import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
-import React from "react";
+import React, { useEffect } from "react";
 
 import { Colors } from "@/constants/theme";
 import { AppProvider, useApp } from "@/context/AppContext";
+import { GroceryProvider } from "@/context/GroceryContext";
 import { PlanProvider } from "@/context/PlanContext";
 
-// Remounting on user change gives each account a fresh plan (and clears it on sign-out).
+// Always start the stack at the auth screen, which redirects onwards. Without
+// this, the stack would open the first screen listed below (the add-meal modal).
+export const unstable_settings = { initialRouteName: "index" };
+
+// Keep the splash screen up until the saved session has been read, so the app
+// doesn't flash the login screen for someone who is already signed in.
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Each account gets its own saved plan and grocery list. Switching account
+// swaps the data in place, so the navigation stack is never rebuilt.
 function UserScopedProviders({ children }: { children: React.ReactNode }) {
-  const { user } = useApp();
-  return <PlanProvider key={user?.email ?? "guest"}>{children}</PlanProvider>;
+  const { ready, user } = useApp();
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+
+  if (!ready) return null;
+
+  const account = user?.email.toLowerCase() ?? "guest";
+  return (
+    <PlanProvider account={account}>
+      <GroceryProvider account={account}>
+        {children}
+      </GroceryProvider>
+    </PlanProvider>
+  );
 }
 
 export default function RootLayout() {

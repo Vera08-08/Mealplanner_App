@@ -16,7 +16,8 @@ export const MEAL_TYPES: { key: MealType; label: string }[] = [
 export type Tag = "High Protein" | "Low Carb" | "Vegan" | "Quick";
 export const TAGS: Tag[] = ["High Protein", "Low Carb", "Vegan", "Quick"];
 
-export type GroceryCategory = "Produce" | "Protein" | "Dairy" | "Grains" | "Pantry";
+export type GroceryCategory = "Produce" | "Protein" | "Dairy" | "Grains" | "Pantry" | "Other";
+export const GROCERY_CATEGORIES: GroceryCategory[] = ["Produce", "Protein", "Dairy", "Grains", "Pantry", "Other"];
 
 export type Ingredient = {
   name: string;

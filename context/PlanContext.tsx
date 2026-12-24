@@ -1,6 +1,7 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useMemo } from "react";
 
 import { MealType } from "@/data/recipes";
+import { usePersistentState } from "@/lib/storage";
 
 export type PlanEntry =
   | { kind: "recipe"; recipeId: string }
@@ -29,10 +30,10 @@ const EMPTY: DayPlan = {};
 const PlanContext = createContext<PlanState | null>(null);
 
 // FR3 — assign, replace and remove meals per slot per day.
-// TODO(backend/offline, weeks 4–8): persist MealPlanEntry rows via the API and
-// cache locally so the planner works offline.
-export function PlanProvider({ children }: { children: React.ReactNode }) {
-  const [plan, setPlan] = useState<WeekPlan>({});
+// Saved on the device per account so the planner works offline.
+// TODO(backend, weeks 4–8): sync MealPlanEntry rows with the API.
+export function PlanProvider({ account, children }: { account: string; children: React.ReactNode }) {
+  const [plan, setPlan] = usePersistentState<WeekPlan>(`plan:${account}`, {});
 
   const getDay = useCallback((key: string) => plan[key] ?? EMPTY, [plan]);
 

@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useMemo, useState } from "react";
+import React, { createContext, useContext, useMemo } from "react";
+
+import { usePersistentState } from "@/lib/storage";
 
 export type Goal = "lose" | "muscle" | "healthy";
 export type Diet = "none" | "vegetarian" | "vegan" | "lowcarb";
@@ -20,6 +22,8 @@ export const DEFAULT_CALORIES: Record<Goal, number> = {
 };
 
 type AppState = {
+  /** False until the saved session has been read from the device. */
+  ready: boolean;
   user: User | null;
   profile: Profile | null;
   signIn: (email: string, password: string) => Promise<void>;
@@ -28,32 +32,48 @@ type AppState = {
   completeOnboarding: (profile: Profile) => void;
 };
 
+/** Accounts that have signed in on this device, keyed by lower-case email. */
+type LocalAccounts = Record<string, { name: string; email: string; profile: Profile | null }>;
+
 const AppContext = createContext<AppState | null>(null);
 
-// TODO(backend, weeks 2–3): replace these in-memory stubs with calls to the
-// Express API (JWT auth) and persist the profile against the user (FR1, FR2).
+const normalise = (email: string) => email.trim().toLowerCase();
+
+// TODO(backend, weeks 2–3): replace these local stubs with calls to the
+// Express API (JWT auth, bcrypt). There is no password check yet: any password
+// signs in. Profiles are kept on the device per account so they survive
+// restarts and sign-out (FR1, FR2).
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const [accounts, setAccounts, accountsReady] = usePersistentState<LocalAccounts>("accounts", {});
+  const [sessionEmail, setSessionEmail, sessionReady] = usePersistentState<string | null>("session", null);
+
+  const account = sessionEmail ? accounts[sessionEmail] : undefined;
 
   const value = useMemo<AppState>(
     () => ({
-      user,
-      profile,
+      ready: accountsReady && sessionReady,
+      user: account ? { name: account.name, email: account.email } : null,
+      profile: account?.profile ?? null,
       signIn: async (email) => {
-        setUser({ name: email.split("@")[0], email });
+        const key = normalise(email);
+        // Returning account: keep its name and profile. New on this device: start fresh.
+        setAccounts((a) =>
+          a[key] ? a : { ...a, [key]: { name: email.trim().split("@")[0], email: email.trim(), profile: null } },
+        );
+        setSessionEmail(key);
       },
       signUp: async (name, email) => {
-        setUser({ name, email });
-        setProfile(null);
+        const key = normalise(email);
+        setAccounts((a) => ({ ...a, [key]: { name, email: email.trim(), profile: null } }));
+        setSessionEmail(key);
       },
-      signOut: () => {
-        setUser(null);
-        setProfile(null);
+      signOut: () => setSessionEmail(null),
+      completeOnboarding: (profile) => {
+        if (!sessionEmail) return;
+        setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profile } }));
       },
-      completeOnboarding: setProfile,
     }),
-    [user, profile],
+    [accountsReady, sessionReady, account, sessionEmail, setAccounts, setSessionEmail],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
