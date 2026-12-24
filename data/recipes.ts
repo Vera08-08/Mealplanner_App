@@ -25,6 +25,7 @@ export type Ingredient = {
 export type Recipe = {
   id: string;
   name: string;
+  emoji: string; // stands in for a photo until we have images
   mealTypes: MealType[];
   minutes: number;
   calories: number;
@@ -42,6 +43,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "yogurt-parfait",
     name: "Greek Yogurt Berry Parfait",
+    emoji: "🍓",
     mealTypes: ["breakfast", "snack"],
     minutes: 5,
     calories: 320, protein: 22, carbs: 38, fat: 9,
@@ -62,6 +64,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "pb-banana-oats",
     name: "Peanut Butter Banana Oats",
+    emoji: "🥣",
     mealTypes: ["breakfast"],
     minutes: 10,
     calories: 450, protein: 14, carbs: 62, fat: 17,
@@ -82,6 +85,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "spinach-omelette",
     name: "Spinach & Tomato Omelette",
+    emoji: "🍳",
     mealTypes: ["breakfast"],
     minutes: 12,
     calories: 280, protein: 20, carbs: 6, fat: 19,
@@ -102,6 +106,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "koko-koose",
     name: "Hausa Koko & Koose",
+    emoji: "🥄",
     mealTypes: ["breakfast"],
     minutes: 25,
     calories: 430, protein: 13, carbs: 62, fat: 15,
@@ -123,6 +128,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "protein-smoothie",
     name: "Banana Protein Smoothie",
+    emoji: "🥤",
     mealTypes: ["breakfast", "snack"],
     minutes: 5,
     calories: 290, protein: 26, carbs: 36, fat: 5,
@@ -140,6 +146,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "chicken-salad",
     name: "Grilled Chicken Salad",
+    emoji: "🥗",
     mealTypes: ["lunch", "dinner"],
     minutes: 20,
     calories: 410, protein: 42, carbs: 14, fat: 20,
@@ -161,6 +168,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "jollof-chicken",
     name: "Jollof Rice with Grilled Chicken",
+    emoji: "🍛",
     mealTypes: ["lunch", "dinner"],
     minutes: 45,
     calories: 610, protein: 38, carbs: 72, fat: 18,
@@ -183,6 +191,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "red-red",
     name: "Red Red with Plantain",
+    emoji: "🫘",
     mealTypes: ["lunch", "dinner"],
     minutes: 35,
     calories: 560, protein: 18, carbs: 82, fat: 18,
@@ -204,6 +213,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "tuna-wrap",
     name: "Tuna Avocado Wrap",
+    emoji: "🌯",
     mealTypes: ["lunch"],
     minutes: 10,
     calories: 470, protein: 32, carbs: 38, fat: 21,
@@ -225,6 +235,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "chickpea-bowl",
     name: "Chickpea Quinoa Bowl",
+    emoji: "🥙",
     mealTypes: ["lunch", "dinner"],
     minutes: 25,
     calories: 520, protein: 20, carbs: 68, fat: 18,
@@ -248,6 +259,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "salmon-veg",
     name: "Lemon Salmon & Roasted Veg",
+    emoji: "🐟",
     mealTypes: ["dinner"],
     minutes: 30,
     calories: 480, protein: 36, carbs: 16, fat: 30,
@@ -269,6 +281,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "beef-stir-fry",
     name: "Beef & Veg Stir-Fry",
+    emoji: "🥘",
     mealTypes: ["dinner"],
     minutes: 25,
     calories: 590, protein: 40, carbs: 60, fat: 20,
@@ -290,6 +303,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "lentil-curry",
     name: "Red Lentil Curry",
+    emoji: "🍲",
     mealTypes: ["lunch", "dinner"],
     minutes: 30,
     calories: 450, protein: 22, carbs: 64, fat: 11,
@@ -311,6 +325,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "kontomire-yam",
     name: "Kontomire Stew with Boiled Yam",
+    emoji: "🥬",
     mealTypes: ["dinner"],
     minutes: 40,
     calories: 540, protein: 20, carbs: 66, fat: 22,
@@ -333,6 +348,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "light-soup",
     name: "Chicken Light Soup",
+    emoji: "🍜",
     mealTypes: ["lunch", "dinner"],
     minutes: 45,
     calories: 360, protein: 38, carbs: 14, fat: 16,
@@ -356,6 +372,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "apple-pb",
     name: "Apple & Peanut Butter",
+    emoji: "🍎",
     mealTypes: ["snack"],
     minutes: 3,
     calories: 200, protein: 5, carbs: 24, fat: 10,
@@ -370,6 +387,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "boiled-eggs",
     name: "Boiled Eggs",
+    emoji: "🥚",
     mealTypes: ["snack", "breakfast"],
     minutes: 12,
     calories: 140, protein: 12, carbs: 1, fat: 10,
@@ -381,6 +399,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "groundnuts",
     name: "Roasted Groundnuts",
+    emoji: "🥜",
     mealTypes: ["snack"],
     minutes: 2,
     calories: 170, protein: 7, carbs: 6, fat: 14,
@@ -392,6 +411,7 @@ export const RECIPES: Recipe[] = [
   {
     id: "hummus-carrots",
     name: "Hummus & Carrot Sticks",
+    emoji: "🥕",
     mealTypes: ["snack"],
     minutes: 5,
     calories: 180, protein: 6, carbs: 20, fat: 9,

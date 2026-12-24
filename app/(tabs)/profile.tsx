@@ -1,16 +1,24 @@
+import { Ionicons } from "@expo/vector-icons";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { Screen } from "@/components/Screen";
-import { Colors, MIN_TAP, Radius, Type } from "@/constants/theme";
+import { Card, Screen } from "@/components/Screen";
+import { Colors, MIN_TAP, Radius, Tints, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
+import { usePlan } from "@/context/PlanContext";
+import { weekStats } from "@/lib/nutrition";
 
 const GOAL_LABEL = { lose: "Lose weight", muscle: "Build muscle", healthy: "Eat healthier" };
 const DIET_LABEL = { none: "No preference", vegetarian: "Vegetarian", vegan: "Vegan", lowcarb: "Low carb" };
 
+type IconName = keyof typeof Ionicons.glyphMap;
+
 export default function ProfileScreen() {
   const { user, profile, signOut } = useApp();
+  const { plan } = usePlan();
   if (!user || !profile) return null;
+
+  const stats = weekStats(plan, new Date());
 
   const rows: [string, string][] = [
     ["Email", user.email],
@@ -22,41 +30,82 @@ export default function ProfileScreen() {
 
   return (
     <Screen kicker="Profile" title={user.name}>
-      <View style={styles.card}>
-        {rows.map(([label, value]) => (
-          <View key={label} style={styles.row}>
+      <Card style={styles.glance}>
+        <View style={styles.glanceHeader}>
+          <Ionicons name="calendar-outline" size={18} color={Colors.text} />
+          <Text style={styles.glanceTitle}>This week at a glance</Text>
+        </View>
+        <View style={styles.tiles}>
+          <Tile icon="restaurant-outline" label="Meals planned" value={String(stats.mealsPlanned)} tint={Tints.mint} />
+          <Tile
+            icon="flame-outline"
+            label="Avg kcal / day"
+            value={stats.avgCalories ? stats.avgCalories.toLocaleString() : "–"}
+            tint={Tints.butter}
+          />
+          <Tile icon="trophy-outline" label="Day streak" value={String(stats.streak)} tint={Tints.peach} />
+        </View>
+      </Card>
+
+      <Card style={styles.details}>
+        {rows.map(([label, value], i) => (
+          <View key={label} style={[styles.row, i > 0 && styles.rowDivider]}>
             <Text style={Type.label}>{label}</Text>
             <Text style={styles.value}>{value}</Text>
           </View>
         ))}
-      </View>
+      </Card>
 
       {/* Signing out clears the user; the tabs layout then redirects to login. */}
       <TouchableOpacity style={styles.signOut} onPress={signOut} accessibilityRole="button">
-        <Text style={styles.signOutText}>SIGN OUT</Text>
+        <Text style={styles.signOutText}>Sign out</Text>
       </TouchableOpacity>
     </Screen>
   );
 }
 
+function Tile({ icon, label, value, tint }: { icon: IconName; label: string; value: string; tint: string }) {
+  return (
+    <View style={[styles.tile, { backgroundColor: tint }]} accessible accessibilityLabel={`${label}: ${value}`}>
+      <View style={styles.tileIcon}>
+        <Ionicons name={icon} size={16} color={Colors.text} />
+      </View>
+      <Text style={styles.tileLabel}>{label}</Text>
+      <Text style={styles.tileValue}>{value}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  card: { backgroundColor: Colors.card, borderRadius: Radius.md, padding: 8 },
-  row: {
-    flexDirection: "row",
-    justifyContent: "space-between",
+  glance: { marginBottom: 16, padding: 14 },
+  glanceHeader: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 12, paddingHorizontal: 4 },
+  glanceTitle: { fontSize: 15, fontWeight: "700", color: Colors.text },
+  tiles: { flexDirection: "row", gap: 8 },
+  tile: { flex: 1, borderRadius: Radius.md, padding: 12, minHeight: 112 },
+  tileIcon: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: "rgba(255,255,255,0.7)",
     alignItems: "center",
-    padding: 14,
-    gap: 12,
+    justifyContent: "center",
+    marginBottom: 10,
   },
-  value: { fontSize: 16, fontWeight: "800", color: Colors.text, flexShrink: 1, textAlign: "right" },
+  tileLabel: { fontSize: 12, fontWeight: "600", color: Colors.textMuted },
+  tileValue: { fontSize: 22, fontWeight: "800", color: Colors.text, marginTop: 2 },
+  details: { padding: 6 },
+  row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 14, gap: 12 },
+  rowDivider: { borderTopWidth: 1, borderTopColor: Colors.border },
+  value: { fontSize: 15, fontWeight: "700", color: Colors.text, flexShrink: 1, textAlign: "right" },
   signOut: {
     marginTop: 24,
     minHeight: MIN_TAP + 6,
     borderRadius: Radius.pill,
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderColor: Colors.danger,
+    backgroundColor: Colors.card,
     alignItems: "center",
     justifyContent: "center",
   },
-  signOutText: { color: Colors.danger, fontWeight: "900", letterSpacing: 1.5 },
+  signOutText: { color: Colors.danger, fontWeight: "700", fontSize: 16 },
 });

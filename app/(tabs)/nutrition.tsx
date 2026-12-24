@@ -4,7 +4,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
 
 import { Screen } from "@/components/Screen";
-import { Colors, MacroColors, MealColors, MIN_TAP, Radius, Type } from "@/constants/theme";
+import { Colors, MacroColors, MealColors, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
 import { usePlan } from "@/context/PlanContext";
 import { MEAL_TYPES } from "@/data/recipes";
@@ -68,7 +68,7 @@ export default function NutritionScreen() {
             size={200}
             stroke={18}
             progress={totals.calories / target}
-            color={over ? Colors.coral : Colors.lime}
+            color={over ? Colors.coral : Colors.accent}
           />
           <View style={styles.ringCenter} pointerEvents="none">
             <Text style={styles.ringValue}>{totals.calories.toLocaleString()}</Text>
@@ -87,7 +87,7 @@ export default function NutritionScreen() {
 
       {/* Macro bars */}
       <View style={styles.card}>
-        <Text style={[Type.label, { marginBottom: 4 }]}>Macros</Text>
+        <Text style={Type.heading}>Macros</Text>
         <MacroBar label="Protein" value={totals.protein} target={macros.protein} color={MacroColors.protein} />
         <MacroBar label="Carbs" value={totals.carbs} target={macros.carbs} color={MacroColors.carbs} />
         <MacroBar label="Fat" value={totals.fat} target={macros.fat} color={MacroColors.fat} />
@@ -95,7 +95,7 @@ export default function NutritionScreen() {
 
       {/* Per-meal breakdown */}
       <View style={styles.card}>
-        <Text style={[Type.label, { marginBottom: 8 }]}>By meal</Text>
+        <Text style={[Type.heading, { marginBottom: 4 }]}>By meal</Text>
         {planned.length === 0 ? (
           <Text style={Type.muted}>
             Nothing planned for this day yet. Add meals in the Planner tab to see your totals here.
@@ -193,18 +193,18 @@ const styles = StyleSheet.create({
   stepper: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 },
   stepperLabel: { alignItems: "center", minHeight: MIN_TAP, justifyContent: "center" },
   stepperText: { fontSize: 16, fontWeight: "800", color: Colors.text },
-  todayLink: { fontSize: 13, fontWeight: "700", color: Colors.lime, marginTop: 2 },
-  iconBtn: { width: MIN_TAP, height: MIN_TAP, alignItems: "center", justifyContent: "center" },
-  card: { backgroundColor: Colors.card, borderRadius: Radius.lg, padding: 18, marginBottom: 16 },
+  todayLink: { fontSize: 13, fontWeight: "700", color: Colors.accent, marginTop: 2 },
+  iconBtn: { width: MIN_TAP, height: MIN_TAP, borderRadius: MIN_TAP / 2, backgroundColor: Colors.card, alignItems: "center", justifyContent: "center", ...Shadow },
+  card: { backgroundColor: Colors.card, borderRadius: Radius.lg, padding: 18, marginBottom: 16, ...Shadow },
   ringWrap: { alignSelf: "center", alignItems: "center", justifyContent: "center" },
   ringCenter: { position: "absolute", alignItems: "center" },
-  ringValue: { fontSize: 40, fontWeight: "900", color: Colors.text },
+  ringValue: { fontSize: 38, fontWeight: "800", color: Colors.text },
   ringUnit: { fontSize: 14, fontWeight: "700", color: Colors.textMuted },
-  remaining: { textAlign: "center", fontSize: 16, fontWeight: "800", color: Colors.lime, marginTop: 14 },
+  remaining: { textAlign: "center", fontSize: 16, fontWeight: "800", color: Colors.accent, marginTop: 14 },
   macro: { marginTop: 14 },
   macroTop: { flexDirection: "row", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8 },
-  macroLabel: { fontSize: 16, fontWeight: "800", color: Colors.text },
-  macroValue: { fontSize: 16, fontWeight: "900", color: Colors.text },
+  macroLabel: { fontSize: 15, fontWeight: "700", color: Colors.text },
+  macroValue: { fontSize: 16, fontWeight: "800", color: Colors.text },
   macroTarget: { fontSize: 14, fontWeight: "700", color: Colors.textMuted },
   track: { height: 10, borderRadius: 5, backgroundColor: Colors.cardRaised, overflow: "hidden" },
   fill: { height: 10, borderRadius: 5 },

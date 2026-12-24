@@ -16,7 +16,7 @@ export default function RootLayout() {
   return (
     <AppProvider>
       <UserScopedProviders>
-        <StatusBar style="light" />
+        <StatusBar style="dark" />
         <Stack
           screenOptions={{
             headerShown: false,

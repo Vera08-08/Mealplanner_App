@@ -14,7 +14,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import { Colors, MealColors, MIN_TAP, Radius, Type } from "@/constants/theme";
+import { Backdrop } from "@/components/Screen";
+import { Colors, MealColors, MealTints, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { Diet, useApp } from "@/context/AppContext";
 import { usePlan } from "@/context/PlanContext";
 import { isVegan, MEAL_TYPES, MealType, Recipe, RECIPES } from "@/data/recipes";
@@ -69,6 +70,7 @@ export default function AddMealScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "bottom"]}>
+      <Backdrop />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
@@ -100,7 +102,7 @@ export default function AddMealScreen() {
               accessibilityRole="tab"
               accessibilityState={{ selected: mode === m }}
             >
-              <Text style={[styles.segmentText, mode === m && { color: Colors.onLime }]}>
+              <Text style={[styles.segmentText, mode === m && { color: Colors.onPrimary }]}>
                 {m === "suggested" ? "Suggestions" : "Custom meal"}
               </Text>
             </TouchableOpacity>
@@ -135,6 +137,7 @@ export default function AddMealScreen() {
                   recipe={item}
                   selected={current?.kind === "recipe" && current.recipeId === item.id}
                   accent={color}
+                  tint={MealTints[mealInfo.key]}
                   onPress={() => choose(item.id)}
                 />
               )}
@@ -142,7 +145,6 @@ export default function AddMealScreen() {
           </>
         ) : (
           <CustomMealForm
-            accent={color}
             onSave={(entry) => {
               setMeal(date, mealInfo.key, { kind: "custom", ...entry });
               router.back();
@@ -158,11 +160,13 @@ function RecipeRow({
   recipe,
   selected,
   accent,
+  tint,
   onPress,
 }: {
   recipe: Recipe;
   selected: boolean;
   accent: string;
+  tint: string;
   onPress: () => void;
 }) {
   return (
@@ -172,6 +176,9 @@ function RecipeRow({
       accessibilityRole="button"
       accessibilityLabel={`${recipe.name}, ${recipe.calories} calories`}
     >
+      <View style={[styles.thumb, { backgroundColor: tint }]}>
+        <Text style={styles.emoji}>{recipe.emoji}</Text>
+      </View>
       <View style={{ flex: 1, gap: 4 }}>
         <Text style={styles.rowTitle}>{recipe.name}</Text>
         <Text style={styles.rowMeta}>
@@ -196,7 +203,7 @@ function RecipeRow({
 
 type CustomEntry = { name: string; calories: number; protein: number; carbs: number; fat: number };
 
-function CustomMealForm({ accent, onSave }: { accent: string; onSave: (e: CustomEntry) => void }) {
+function CustomMealForm({ onSave }: { onSave: (e: CustomEntry) => void }) {
   const [name, setName] = useState("");
   const [calories, setCalories] = useState("");
   const [protein, setProtein] = useState("");
@@ -262,11 +269,11 @@ function CustomMealForm({ accent, onSave }: { accent: string; onSave: (e: Custom
       {!!error && <Text style={styles.error}>{error}</Text>}
 
       <TouchableOpacity
-        style={[styles.saveBtn, { backgroundColor: accent }]}
+        style={styles.saveBtn}
         onPress={save}
         accessibilityRole="button"
       >
-        <Text style={styles.saveText}>ADD TO PLAN</Text>
+        <Text style={styles.saveText}>Add to plan</Text>
       </TouchableOpacity>
     </ScrollView>
   );
@@ -284,10 +291,11 @@ const styles = StyleSheet.create({
     padding: 4,
     marginHorizontal: 20,
     marginTop: 16,
+    ...Shadow,
   },
   segmentBtn: { flex: 1, minHeight: 44, borderRadius: Radius.pill, alignItems: "center", justifyContent: "center" },
-  segmentBtnActive: { backgroundColor: Colors.lime },
-  segmentText: { fontWeight: "800", color: Colors.textMuted, fontSize: 15 },
+  segmentBtnActive: { backgroundColor: Colors.primary },
+  segmentText: { fontWeight: "700", color: Colors.textMuted, fontSize: 15 },
   search: {
     flexDirection: "row",
     alignItems: "center",
@@ -309,10 +317,13 @@ const styles = StyleSheet.create({
     borderRadius: Radius.md,
     borderWidth: 2,
     borderColor: Colors.card,
-    padding: 16,
+    padding: 12,
     marginBottom: 10,
+    ...Shadow,
   },
-  rowTitle: { fontSize: 17, fontWeight: "800", color: Colors.text },
+  thumb: { width: 56, height: 56, borderRadius: Radius.sm, alignItems: "center", justifyContent: "center" },
+  emoji: { fontSize: 28 },
+  rowTitle: { fontSize: 16, fontWeight: "700", color: Colors.text },
   rowMeta: { fontSize: 13, color: Colors.textMuted },
   tags: { flexDirection: "row", flexWrap: "wrap", gap: 6, marginTop: 4 },
   tag: {
@@ -339,11 +350,12 @@ const styles = StyleSheet.create({
   macroInputs: { flexDirection: "row", gap: 8 },
   error: { color: Colors.danger, fontWeight: "600", marginTop: 14 },
   saveBtn: {
+    backgroundColor: Colors.primary,
     minHeight: 56,
     borderRadius: Radius.pill,
     alignItems: "center",
     justifyContent: "center",
     marginTop: 24,
   },
-  saveText: { color: Colors.onLime, fontWeight: "900", fontSize: 16, letterSpacing: 1.5 },
+  saveText: { color: Colors.onPrimary, fontWeight: "700", fontSize: 16 },
 });

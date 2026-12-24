@@ -13,7 +13,8 @@ import {
   View,
 } from "react-native";
 
-import { Colors, MIN_TAP, Radius, Type } from "@/constants/theme";
+import { Backdrop } from "@/components/Screen";
+import { Colors, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -125,10 +126,10 @@ export default function AuthScreen() {
           accessibilityRole="button"
         >
           {loading ? (
-            <ActivityIndicator color={Colors.onLime} />
+            <ActivityIndicator color={Colors.onPrimary} />
           ) : (
             <Text style={styles.buttonText}>
-              {isSignUp ? "REGISTER" : "LOGIN"}
+              {isSignUp ? "Create account" : "Log in"}
             </Text>
           )}
         </TouchableOpacity>
@@ -154,6 +155,7 @@ export default function AuthScreen() {
       style={styles.container}
       behavior={Platform.OS === "ios" ? "padding" : undefined}
     >
+      <Backdrop />
       <Animated.View
         style={[
           styles.slidingWrapper,
@@ -173,7 +175,7 @@ const styles = StyleSheet.create({
   formSection: { justifyContent: "center", padding: 20 },
   brand: {
     ...Type.display,
-    color: Colors.lime,
+    color: Colors.accent,
     textAlign: "center",
     letterSpacing: 4,
     marginBottom: 24,
@@ -182,8 +184,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.card,
     padding: 28,
     borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    ...Shadow,
   },
   title: { ...Type.heading, fontSize: 30, marginBottom: 6 },
   subtitle: { ...Type.muted, marginBottom: 20 },
@@ -200,7 +201,7 @@ const styles = StyleSheet.create({
   },
   error: { color: Colors.danger, marginTop: 12, fontWeight: "600" },
   button: {
-    backgroundColor: Colors.lime,
+    backgroundColor: Colors.primary,
     minHeight: 54,
     borderRadius: Radius.pill,
     marginTop: 24,
@@ -208,10 +209,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   buttonText: {
-    color: Colors.onLime,
-    fontWeight: "900",
+    color: Colors.onPrimary,
+    fontWeight: "700",
     fontSize: 16,
-    letterSpacing: 1.5,
   },
   ghostButton: {
     marginTop: 16,
@@ -220,5 +220,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   ghostText: { color: Colors.textMuted, fontSize: 15 },
-  ghostLink: { color: Colors.lime, fontWeight: "800" },
+  ghostLink: { color: Colors.accent, fontWeight: "800" },
 });
