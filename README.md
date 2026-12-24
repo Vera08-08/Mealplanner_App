@@ -49,7 +49,7 @@ You need Node.js 20 or later and Docker Desktop.
    npx expo start
    ```
 
-   Press `w` for the web version, or scan the QR code with Expo Go on a phone that's on the same Wi-Fi. The app finds the API on port 4000 of the same computer. To use a different API, set `EXPO_PUBLIC_API_URL`, e.g. `EXPO_PUBLIC_API_URL=https://nourish-api.onrender.com/api npx expo start`.
+   Press `w` for the web version, or scan the QR code with Expo Go on a phone that's on the same Wi-Fi. The app finds the API on port 4000 of the same computer. To use a different API, set `EXPO_PUBLIC_API_URL`, e.g. `EXPO_PUBLIC_API_URL=https://nourish-api-740f.onrender.com/api npx expo start`.
 
 Meal reminders are local notifications, so they need a phone (Expo Go or an installed build). The web version shows them only in the in-app notification centre.
 

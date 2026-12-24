@@ -19,7 +19,7 @@ The order matters: the apps need the API's address, so deploy the API first.
 
 1. In the Render dashboard, choose **New > Blueprint** and pick this repository. Render reads `render.yaml` and lists three resources: `nourish-db`, `nourish-api` and `nourish-web`.
 2. Click **Apply**. Render creates the database, then builds the API from `server/Dockerfile`, then builds the web app. The first run takes about 5–10 minutes.
-3. When it's done, open the `nourish-api` service and check its address. It is usually `https://nourish-api.onrender.com`. Open `https://<that address>/api/health` in a browser. It should show `{"ok":true}`.
+3. When it's done, open the `nourish-api` service and check its address (this project's is `https://nourish-api-740f.onrender.com`). Open `https://<that address>/api/health` in a browser. It should show `{"ok":true}`.
 
 The database tables are created automatically the first time the API starts. On every later deploy, the API applies any new files in `server/src/migrations/` before it starts serving.
 

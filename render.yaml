@@ -40,7 +40,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: EXPO_PUBLIC_API_URL
-        value: https://nourish-api.onrender.com/api
+        value: https://nourish-api-740f.onrender.com/api
     routes:
       - type: rewrite
         source: /recipe/*

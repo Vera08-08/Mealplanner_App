@@ -7,11 +7,11 @@
     "preview": {
       "distribution": "internal",
       "android": { "buildType": "apk" },
-      "env": { "EXPO_PUBLIC_API_URL": "https://nourish-api.onrender.com/api" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://nourish-api-740f.onrender.com/api" }
     },
     "production": {
       "autoIncrement": true,
-      "env": { "EXPO_PUBLIC_API_URL": "https://nourish-api.onrender.com/api" }
+      "env": { "EXPO_PUBLIC_API_URL": "https://nourish-api-740f.onrender.com/api" }
     }
   },
   "submit": {
