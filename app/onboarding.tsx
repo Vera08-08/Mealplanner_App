@@ -297,5 +297,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   buttonDisabled: { opacity: 0.35 },
-  buttonText: { color: Colors.onPrimary, fontWeight: "700", fontSize: 16 },
+  buttonText: Type.button,
 });

@@ -2,6 +2,8 @@
 // estimates (proposal §12: "show values as estimates"). Later this moves to the
 // backend / a curated dataset.
 
+import type { Diet } from "@/context/AppContext";
+
 export type MealType = "breakfast" | "lunch" | "dinner" | "snack";
 
 export const MEAL_TYPES: { key: MealType; label: string }[] = [
@@ -432,3 +434,17 @@ export function getRecipe(id: string): Recipe | undefined {
 }
 
 export const isVegan = (r: Recipe) => r.tags.includes("Vegan");
+
+/** Whether a recipe suits the user's diet. "none" and "lowcarb" allow everything. */
+export function fitsDiet(r: Recipe, diet: Diet | undefined) {
+  if (diet === "vegan") return isVegan(r);
+  if (diet === "vegetarian") return r.vegetarian || isVegan(r);
+  return true;
+}
+
+/** Recipe-wide search over name and ingredient names. */
+export function matchesQuery(r: Recipe, query: string) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return r.name.toLowerCase().includes(q) || r.ingredients.some((i) => i.name.toLowerCase().includes(q));
+}

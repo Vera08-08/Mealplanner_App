@@ -1,7 +1,9 @@
 // NOURISH design tokens: warm and light. Off-white background with a soft
-// peach glow, white rounded cards, orange as the brand colour and a black
-// floating tab bar. Every text colour here passes 4.5:1 on white and on the
-// background (proposal §7); `brand` is for fills and icons only (3:1+).
+// peach glow, white rounded cards, bright orange as the brand colour and a
+// black floating tab bar. Text colours pass 4.5:1 on white and the background
+// (proposal §7). White on `primary` is 3.4:1, so text on orange buttons must be
+// large: 19px bold or more (use Type.button). Small text on a selected
+// background goes on `ink` instead.
 
 export const Colors = {
   background: "#F6F2EE", // warm off-white
@@ -12,7 +14,8 @@ export const Colors = {
   textMuted: "#6E6760",
   brand: "#E06A26", // vivid orange: rings, bars, active tab, icon fills
   brandSoft: "#FBE6D7", // selected day, tinted chips
-  primary: "#C2551A", // buttons with white text (deeper orange for contrast)
+  primary: "#E06A26", // orange buttons; label with Type.button (large text)
+  ink: "#161412", // selected chips / segments carrying small white text
   onPrimary: "#FFFFFF",
   accent: "#C2551A", // links, highlighted text, progress
   orange: "#B4500F",
@@ -50,9 +53,9 @@ export const MealTints = {
 
 // Bar fills, after the reference's pink / blue / olive / orange palette.
 export const MacroColors = {
-  protein: "#D06DB4",
-  carbs: "#4A7BF7",
-  fat: "#E39B26",
+  protein: "#D17FC1", // pink
+  carbs: "#4F7DF3", // blue
+  fat: "#8A9B3E", // olive
 } as const;
 
 // Pastel tiles for stats ("this week at a glance").
@@ -68,6 +71,8 @@ export const Type = {
   heading: { fontSize: 19, fontWeight: "700" as const, color: Colors.text },
   body: { fontSize: 16, color: Colors.text },
   muted: { fontSize: 15, color: Colors.textMuted },
+  // Labels on orange buttons: large enough for 3:1 contrast to count.
+  button: { fontSize: 19, fontWeight: "700" as const, color: "#FFFFFF" },
   // Small, quiet labels
   label: { fontSize: 13, fontWeight: "500" as const, color: Colors.textMuted },
 };
@@ -85,3 +90,11 @@ export const Shadow = {
 
 // Accessibility: tap targets of at least 44 px (proposal §7)
 export const MIN_TAP = 48;
+
+// Recipe tag chips: strong text colour on a pastel tint.
+export const TagColors = {
+  "High Protein": { fg: "#A8458F", bg: "#F6E1F0" },
+  "Low Carb": { fg: "#2F5FD0", bg: "#E2E9FB" },
+  Vegan: { fg: "#5E7A1F", bg: "#EDF1DA" },
+  Quick: { fg: "#B4500F", bg: "#FCE5D4" },
+} as const;

@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     backgroundColor: Colors.cardRaised,
   },
-  dayNumWrapActive: { backgroundColor: Colors.primary },
+  dayNumWrapActive: { backgroundColor: Colors.ink },
   dayNum: { fontSize: 15, fontWeight: "800", color: Colors.text },
   dot: { width: 5, height: 5, borderRadius: 3, marginTop: 6, backgroundColor: "transparent" },
   progress: { marginBottom: 24, gap: 12 },
@@ -354,5 +354,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginTop: 8,
   },
-  addButtonText: { color: Colors.onPrimary, fontWeight: "700", fontSize: 16 },
+  addButtonText: Type.button,
 });

@@ -18,14 +18,8 @@ import { Backdrop } from "@/components/Screen";
 import { Colors, MealColors, MealTints, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { Diet, useApp } from "@/context/AppContext";
 import { usePlan } from "@/context/PlanContext";
-import { isVegan, MEAL_TYPES, MealType, Recipe, RECIPES } from "@/data/recipes";
+import { fitsDiet, MEAL_TYPES, MealType, Recipe, RECIPES } from "@/data/recipes";
 import { formatLong, fromDateKey } from "@/lib/dates";
-
-function fitsDiet(r: Recipe, diet: Diet | undefined) {
-  if (diet === "vegan") return isVegan(r);
-  if (diet === "vegetarian") return r.vegetarian || isVegan(r);
-  return true; // "none" and "lowcarb" show everything (low carb is sorted first)
-}
 
 function suggestionsFor(meal: MealType, diet: Diet | undefined, query: string) {
   const q = query.trim().toLowerCase();
@@ -294,7 +288,7 @@ const styles = StyleSheet.create({
     ...Shadow,
   },
   segmentBtn: { flex: 1, minHeight: 44, borderRadius: Radius.pill, alignItems: "center", justifyContent: "center" },
-  segmentBtnActive: { backgroundColor: Colors.primary },
+  segmentBtnActive: { backgroundColor: Colors.ink },
   segmentText: { fontWeight: "700", color: Colors.textMuted, fontSize: 15 },
   search: {
     flexDirection: "row",
@@ -357,5 +351,5 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginTop: 24,
   },
-  saveText: { color: Colors.onPrimary, fontWeight: "700", fontSize: 16 },
+  saveText: Type.button,
 });

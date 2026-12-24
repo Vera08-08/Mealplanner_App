@@ -208,11 +208,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  buttonText: {
-    color: Colors.onPrimary,
-    fontWeight: "700",
-    fontSize: 16,
-  },
+  buttonText: Type.button,
   ghostButton: {
     marginTop: 16,
     minHeight: MIN_TAP,
