@@ -30,12 +30,12 @@ type Option<T> = {
 const GOALS: Option<Goal>[] = [
   { value: "lose", title: "Lose weight", hint: "Calorie-aware, portion-smart plans", icon: "trending-down", color: Colors.orange },
   { value: "muscle", title: "Build muscle", hint: "High-protein meals and macro tracking", icon: "barbell", color: Colors.coral },
-  { value: "healthy", title: "Eat healthier", hint: "Variety, balance, simple routines", icon: "leaf", color: Colors.accent },
+  { value: "healthy", title: "Eat healthier", hint: "Variety, balance, simple routines", icon: "leaf", color: Colors.olive },
 ];
 
 const DIETS: Option<Diet>[] = [
   { value: "none", title: "No preference", hint: "Everything is on the menu", icon: "restaurant", color: Colors.sky },
-  { value: "vegetarian", title: "Vegetarian", hint: "No meat or fish", icon: "nutrition", color: Colors.accent },
+  { value: "vegetarian", title: "Vegetarian", hint: "No meat or fish", icon: "nutrition", color: Colors.olive },
   { value: "vegan", title: "Vegan", hint: "Plant-based only", icon: "flower", color: Colors.pink },
   { value: "lowcarb", title: "Low carb", hint: "Fewer grains and sugars", icon: "flame", color: Colors.orange },
 ];
@@ -236,7 +236,7 @@ const styles = StyleSheet.create({
   topBar: { flexDirection: "row", alignItems: "center", paddingHorizontal: 12, gap: 8 },
   back: { width: MIN_TAP, height: MIN_TAP, alignItems: "center", justifyContent: "center" },
   progressTrack: { flex: 1, height: 8, borderRadius: 4, backgroundColor: Colors.cardRaised, marginRight: 12 },
-  progressFill: { height: 8, borderRadius: 4, backgroundColor: Colors.accent },
+  progressFill: { height: 8, borderRadius: 4, backgroundColor: Colors.brand },
   content: { padding: 24, paddingTop: 32, flexGrow: 1 },
   kicker: { ...Type.label, color: Colors.accent, marginBottom: 10 },
   title: { ...Type.display, marginBottom: 12 },

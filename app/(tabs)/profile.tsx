@@ -36,14 +36,14 @@ export default function ProfileScreen() {
           <Text style={styles.glanceTitle}>This week at a glance</Text>
         </View>
         <View style={styles.tiles}>
-          <Tile icon="restaurant-outline" label="Meals planned" value={String(stats.mealsPlanned)} tint={Tints.mint} />
+          <Tile icon="restaurant-outline" label="Meals planned" value={String(stats.mealsPlanned)} tint={Tints.peach} />
           <Tile
             icon="flame-outline"
             label="Avg kcal / day"
             value={stats.avgCalories ? stats.avgCalories.toLocaleString() : "–"}
-            tint={Tints.butter}
+            tint={Tints.blush}
           />
-          <Tile icon="trophy-outline" label="Day streak" value={String(stats.streak)} tint={Tints.peach} />
+          <Tile icon="trophy-outline" label="Day streak" value={String(stats.streak)} tint={Tints.sky} />
         </View>
       </Card>
 

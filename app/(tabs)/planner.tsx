@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { Card, Screen } from "@/components/Screen";
+import { Card, IconButton, Screen } from "@/components/Screen";
 import {
   Colors,
   MacroColors,
@@ -45,7 +45,38 @@ export default function PlannerScreen() {
     router.push({ pathname: "/add-meal", params: { date: selectedKey, meal } });
 
   return (
-    <Screen kicker={`Hello, ${user?.name ?? "there"}`} title="Meal Plan">
+    <Screen
+      variant="hero"
+      kicker={formatLong(new Date())}
+      title={`${user?.name ?? "Your"}'s plan`}
+      right={
+        firstEmpty && (
+          <IconButton
+            glass
+            icon="add"
+            label={`Add ${firstEmpty.label.toLowerCase()}`}
+            onPress={() => openPicker(firstEmpty.key)}
+          />
+        )
+      }
+    >
+      {/* Daily balance, large on the orange header */}
+      <View
+        style={styles.hero}
+        accessible
+        accessibilityLabel={`${Math.abs(target - totals.calories)} calories ${over ? "over target" : "left"}, ${Math.round(pct * 100)} percent of target`}
+      >
+        <Text style={styles.heroBig}>
+          {Math.abs(target - totals.calories).toLocaleString()}
+          <Text style={styles.heroUnit}> kcal</Text>
+        </Text>
+        <Text style={styles.heroSub}>
+          {over ? "over target" : isToday ? "left today" : `left on ${formatLong(selected).split(",")[0]}`}
+          {"  ·  "}
+          {Math.round(pct * 100)}%
+        </Text>
+      </View>
+
       {/* Week navigation */}
       <View style={styles.weekHeader}>
         <RoundButton icon="chevron-back" label="Previous week" onPress={() => setSelected(addDays(selected, -7))} />
@@ -75,7 +106,7 @@ export default function PlannerScreen() {
               <View style={[styles.dayNumWrap, active && styles.dayNumWrapActive]}>
                 <Text style={[styles.dayNum, active && { color: Colors.onPrimary }]}>{d.getDate()}</Text>
               </View>
-              <View style={[styles.dot, hasMeals && { backgroundColor: Colors.accent }]} />
+              <View style={[styles.dot, hasMeals && { backgroundColor: Colors.brand }]} />
             </TouchableOpacity>
           );
         })}
@@ -84,7 +115,7 @@ export default function PlannerScreen() {
       {/* Progress */}
       <Card style={styles.progress}>
         <View style={styles.rowBetween}>
-          <Text style={Type.heading}>{isToday ? "Today's progress" : "Day's progress"}</Text>
+          <Text style={Type.heading}>Daily balance</Text>
           <TouchableOpacity
             style={styles.chip}
             onPress={() => router.navigate("/nutrition")}
@@ -97,7 +128,7 @@ export default function PlannerScreen() {
           <View
             style={[
               styles.fill,
-              { width: `${Math.min(pct, 1) * 100}%`, backgroundColor: over ? Colors.coral : Colors.accent },
+              { width: `${Math.min(pct, 1) * 100}%`, backgroundColor: over ? Colors.coral : Colors.brand },
             ]}
           />
         </View>
@@ -226,6 +257,10 @@ function Macro({ label, grams, color }: { label: string; grams: number; color: s
 }
 
 const styles = StyleSheet.create({
+  hero: { marginTop: -4, marginBottom: 28 },
+  heroBig: { fontSize: 56, fontWeight: "700", color: Colors.onPrimary, letterSpacing: -1.5 },
+  heroUnit: { fontSize: 24, fontWeight: "700", letterSpacing: 0 },
+  heroSub: { fontSize: 20, fontWeight: "700", color: Colors.onPrimary, marginTop: 2 },
   rowBetween: { flexDirection: "row", alignItems: "center", justifyContent: "space-between" },
   weekHeader: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginBottom: 12 },
   weekRange: { fontSize: 16, fontWeight: "700", color: Colors.text },
@@ -250,7 +285,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.card,
     ...Shadow,
   },
-  dayPillActive: { borderColor: Colors.accent },
+  dayPillActive: { borderColor: Colors.brand, backgroundColor: Colors.brandSoft },
   dayName: { fontSize: 12, fontWeight: "600", color: Colors.textMuted },
   dayNumWrap: {
     width: 34,
