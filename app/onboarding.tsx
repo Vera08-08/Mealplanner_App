@@ -2,6 +2,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { Redirect, useRouter } from "expo-router";
 import React, { useState } from "react";
 import {
+  Image,
   ScrollView,
   StyleSheet,
   Text,
@@ -144,6 +145,15 @@ export default function OnboardingScreen() {
               Three quick questions and NOURISH will shape your planner,
               nutrition targets and grocery list around you.
             </Text>
+            <View style={styles.logoWrap}>
+              <Image
+                source={require("@/assets/images/logo.png")}
+                style={styles.logo}
+                resizeMode="contain"
+                accessibilityRole="image"
+                accessibilityLabel="Nourish logo"
+              />
+            </View>
           </>
         )}
 
@@ -240,6 +250,9 @@ const styles = StyleSheet.create({
   content: { padding: 24, paddingTop: 32, flexGrow: 1 },
   kicker: { ...Type.label, color: Colors.accent, marginBottom: 10 },
   title: { ...Type.display, marginBottom: 12 },
+  // Fills the space under the welcome text and centres the logo in it.
+  logoWrap: { flex: 1, alignItems: "center", justifyContent: "center", paddingVertical: 24 },
+  logo: { width: 240, height: Math.round((240 * 592) / 626) },
   subtitle: { ...Type.muted, fontSize: 17, lineHeight: 25, marginBottom: 24 },
   option: {
     flexDirection: "row",
