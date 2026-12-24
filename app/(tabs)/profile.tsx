@@ -1,10 +1,12 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import React from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
-import { Card, Screen } from "@/components/Screen";
+import { Card, IconButton, Screen } from "@/components/Screen";
 import { Colors, MIN_TAP, Radius, Tints, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
+import { useNotifications } from "@/context/NotificationContext";
 import { usePlan } from "@/context/PlanContext";
 import { useSync } from "@/context/SyncContext";
 import { weekStats } from "@/lib/nutrition";
@@ -18,6 +20,8 @@ export default function ProfileScreen() {
   const { user, profile, signOut } = useApp();
   const { plan } = usePlan();
   const sync = useSync();
+  const router = useRouter();
+  const { reminders, unread } = useNotifications();
   if (!user || !profile) return null;
 
   const stats = weekStats(plan, new Date());
@@ -31,7 +35,11 @@ export default function ProfileScreen() {
   ];
 
   return (
-    <Screen kicker="Profile" title={user.name}>
+    <Screen
+      kicker="Profile"
+      title={user.name}
+      right={<IconButton icon="create-outline" label="Edit profile" onPress={() => router.push("/edit-profile")} />}
+    >
       <Card style={styles.glance}>
         <View style={styles.glanceHeader}>
           <Ionicons name="calendar-outline" size={18} color={Colors.text} />
@@ -57,6 +65,29 @@ export default function ProfileScreen() {
           </View>
         ))}
       </Card>
+
+      {/* Notifications */}
+      <TouchableOpacity
+        style={styles.linkRow}
+        onPress={() => router.push("/notifications")}
+        accessibilityRole="button"
+        accessibilityLabel={`Meal reminders and notifications${unread ? `, ${unread} new` : ""}`}
+      >
+        <View style={styles.linkIcon}>
+          <Ionicons name="notifications-outline" size={18} color={Colors.accent} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Text style={styles.linkTitle}>Meal reminders</Text>
+          <Text style={Type.label}>
+            {(() => {
+              const on = Object.values(reminders).filter((r) => r.enabled).length;
+              return on ? `${on} on` : "Off";
+            })()}
+            {unread ? ` · ${unread} new notification${unread === 1 ? "" : "s"}` : ""}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
+      </TouchableOpacity>
 
       {/* Sync status */}
       <View style={styles.syncRow} accessibilityLiveRegion="polite">
@@ -115,6 +146,25 @@ const styles = StyleSheet.create({
   row: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", padding: 14, gap: 12 },
   rowDivider: { borderTopWidth: 1, borderTopColor: Colors.border },
   value: { fontSize: 15, fontWeight: "700", color: Colors.text, flexShrink: 1, textAlign: "right" },
+  linkRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: Colors.card,
+    borderRadius: Radius.lg,
+    padding: 14,
+    marginTop: 16,
+    minHeight: 64,
+  },
+  linkIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: Colors.brandSoft,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  linkTitle: { fontSize: 16, fontWeight: "700", color: Colors.text },
   syncRow: { flexDirection: "row", alignItems: "center", gap: 8, marginTop: 16, paddingHorizontal: 4 },
   syncText: { ...Type.label, flex: 1 },
   signOut: {

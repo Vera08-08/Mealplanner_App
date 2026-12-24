@@ -46,7 +46,7 @@ export default function NutritionScreen() {
       {/* Day stepper */}
       <View style={styles.stepper}>
         <IconButton icon="chevron-back" label="Previous day" onPress={() => setDate(addDays(date, -1))} />
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           onPress={() => setDate(new Date())}
           disabled={isToday}
           style={styles.stepperLabel}

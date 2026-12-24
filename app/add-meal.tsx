@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { Backdrop } from "@/components/Screen";
+import { useToast } from "@/components/Toast";
 import { Colors, MealColors, MealTints, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { Diet, useApp } from "@/context/AppContext";
 import { usePlan } from "@/context/PlanContext";
@@ -40,6 +41,7 @@ export default function AddMealScreen() {
   const { date, meal } = useLocalSearchParams<{ date: string; meal: MealType }>();
   const { profile } = useApp();
   const { getDay, setMeal } = usePlan();
+  const toast = useToast();
 
   const [mode, setMode] = useState<"suggested" | "custom">("suggested");
   const [query, setQuery] = useState("");
@@ -57,9 +59,14 @@ export default function AddMealScreen() {
   const current = getDay(date)[mealInfo.key];
   const suggestions = suggestionsFor(mealInfo.key, profile?.diet, query);
 
+  const done = () => {
+    toast({ message: `${mealInfo.label} ${current ? "replaced" : "added"}` });
+    router.back();
+  };
+
   const choose = (recipeId: string) => {
     setMeal(date, mealInfo.key, { kind: "recipe", recipeId });
-    router.back();
+    done();
   };
 
   return (
@@ -77,7 +84,7 @@ export default function AddMealScreen() {
               {current ? "Replace" : "Add"} {mealInfo.label.toLowerCase()}
             </Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.close}
             onPress={() => router.back()}
             accessibilityLabel="Close"
@@ -141,7 +148,7 @@ export default function AddMealScreen() {
           <CustomMealForm
             onSave={(entry) => {
               setMeal(date, mealInfo.key, { kind: "custom", ...entry });
-              router.back();
+              done();
             }}
           />
         )}

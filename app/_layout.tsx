@@ -3,9 +3,11 @@ import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import React, { useEffect } from "react";
 
+import { ToastProvider } from "@/components/Toast";
 import { Colors } from "@/constants/theme";
 import { AppProvider, useApp } from "@/context/AppContext";
 import { GroceryProvider } from "@/context/GroceryContext";
+import { NotificationProvider } from "@/context/NotificationContext";
 import { PlanProvider } from "@/context/PlanContext";
 import { SyncProvider } from "@/context/SyncContext";
 
@@ -32,7 +34,11 @@ function UserScopedProviders({ children }: { children: React.ReactNode }) {
   return (
     <SyncProvider account={account}>
       <PlanProvider account={account}>
-        <GroceryProvider account={account}>{children}</GroceryProvider>
+        <GroceryProvider account={account}>
+          <NotificationProvider account={account}>
+            <ToastProvider>{children}</ToastProvider>
+          </NotificationProvider>
+        </GroceryProvider>
       </PlanProvider>
     </SyncProvider>
   );
@@ -50,6 +56,8 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="add-meal" options={{ presentation: "modal" }} />
+          <Stack.Screen name="edit-profile" options={{ presentation: "modal" }} />
+          <Stack.Screen name="notifications" options={{ presentation: "modal" }} />
         </Stack>
       </UserScopedProviders>
     </AppProvider>

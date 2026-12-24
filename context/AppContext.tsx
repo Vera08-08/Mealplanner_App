@@ -36,6 +36,8 @@ type AppContextValue = {
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signOut: () => void;
   completeOnboarding: (profile: Profile) => void;
+  /** Change goal, diet, meals per day or calorie target (FR9). Saved locally, then synced. */
+  updateProfile: (profile: Profile) => void;
 };
 
 /** Offline copy of each account that has signed in on this device, keyed by lower-case email. */
@@ -178,6 +180,10 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       },
       signOut,
       completeOnboarding: (profile) => {
+        if (!sessionEmail) return;
+        setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profile, profileDirty: true } }));
+      },
+      updateProfile: (profile) => {
         if (!sessionEmail) return;
         setAccounts((a) => ({ ...a, [sessionEmail]: { ...a[sessionEmail], profile, profileDirty: true } }));
       },

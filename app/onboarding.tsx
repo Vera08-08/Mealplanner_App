@@ -112,7 +112,7 @@ export default function OnboardingScreen() {
       {/* Progress */}
       <View style={styles.topBar}>
         {step > 0 && step < STEPS - 1 ? (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             onPress={() => setStep(step - 1)}
             style={styles.back}
             accessibilityLabel="Back"

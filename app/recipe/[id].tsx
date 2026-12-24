@@ -217,7 +217,7 @@ function AddToPlanSheet({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={styles.scrim} onPress={onClose} accessibilityLabel="Close" />
+      <Pressable accessibilityRole="button" style={styles.scrim} onPress={onClose} accessibilityLabel="Close" />
       <SafeAreaView edges={["bottom"]} style={styles.sheet}>
         <View style={styles.grabber} />
         <Text style={[Type.heading, { marginBottom: 4 }]}>Add to plan</Text>

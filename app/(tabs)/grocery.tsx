@@ -229,7 +229,7 @@ function ItemRow({
         {!!item.quantity && <Text style={[styles.qty, checked && { opacity: 0.6 }]}>{item.quantity}</Text>}
       </Pressable>
       {onRemove && (
-        <TouchableOpacity style={styles.remove} onPress={onRemove} accessibilityLabel={`Remove ${item.name}`}>
+        <TouchableOpacity accessibilityRole="button" style={styles.remove} onPress={onRemove} accessibilityLabel={`Remove ${item.name}`}>
           <Ionicons name="close" size={18} color={Colors.textMuted} />
         </TouchableOpacity>
       )}

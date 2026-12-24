@@ -53,7 +53,7 @@ export default function RecipesScreen() {
           accessibilityLabel="Search recipes or ingredients"
         />
         {!!query && (
-          <TouchableOpacity onPress={() => setQuery("")} style={styles.clearBtn} accessibilityLabel="Clear search">
+          <TouchableOpacity accessibilityRole="button" onPress={() => setQuery("")} style={styles.clearBtn} accessibilityLabel="Clear search">
             <Ionicons name="close-circle" size={20} color={Colors.textMuted} />
           </TouchableOpacity>
         )}

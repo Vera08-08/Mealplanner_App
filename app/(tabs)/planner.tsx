@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 import { Card, IconButton, Screen } from "@/components/Screen";
+import { useToast } from "@/components/Toast";
 import {
   Colors,
   MacroColors,
@@ -15,6 +16,7 @@ import {
   Type,
 } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
+import { useNotifications } from "@/context/NotificationContext";
 import { usePlan } from "@/context/PlanContext";
 import { MEAL_TYPES, MealType } from "@/data/recipes";
 import { addDays, dayShort, formatLong, formatWeekRange, startOfWeek, toDateKey } from "@/lib/dates";
@@ -24,7 +26,9 @@ import { dayTotals, entryInfo } from "@/lib/nutrition";
 export default function PlannerScreen() {
   const router = useRouter();
   const { user, profile } = useApp();
-  const { plan, getDay, removeMeal } = usePlan();
+  const { plan, getDay, setMeal, removeMeal } = usePlan();
+  const { unread } = useNotifications();
+  const toast = useToast();
 
   const todayKey = toDateKey(new Date());
   const [selected, setSelected] = useState(() => new Date());
@@ -50,14 +54,29 @@ export default function PlannerScreen() {
       kicker={formatLong(new Date())}
       title={`${user?.name ?? "Your"}'s plan`}
       right={
-        firstEmpty && (
-          <IconButton
-            glass
-            icon="add"
-            label={`Add ${firstEmpty.label.toLowerCase()}`}
-            onPress={() => openPicker(firstEmpty.key)}
-          />
-        )
+        <View style={styles.headerBtns}>
+          <View>
+            <IconButton
+              glass
+              icon={unread ? "notifications" : "notifications-outline"}
+              label={unread ? `Notifications, ${unread} new` : "Notifications"}
+              onPress={() => router.push("/notifications")}
+            />
+            {unread > 0 && (
+              <View style={styles.badge} pointerEvents="none">
+                <Text style={styles.badgeText}>{unread > 9 ? "9+" : unread}</Text>
+              </View>
+            )}
+          </View>
+          {firstEmpty && (
+            <IconButton
+              glass
+              icon="add"
+              label={`Add ${firstEmpty.label.toLowerCase()}`}
+              onPress={() => openPicker(firstEmpty.key)}
+            />
+          )}
+        </View>
       }
     >
       {/* Daily balance, large on the orange header */}
@@ -192,13 +211,24 @@ export default function PlannerScreen() {
             <TouchableOpacity
               style={styles.iconBtn}
               onPress={() => openPicker(key)}
+              accessibilityRole="button"
               accessibilityLabel={`Replace ${label.toLowerCase()}`}
             >
               <Ionicons name="swap-horizontal" size={20} color={Colors.textMuted} />
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.iconBtn}
-              onPress={() => removeMeal(selectedKey, key)}
+              onPress={() => {
+                const removed = entry;
+                const day = selectedKey;
+                removeMeal(day, key);
+                toast({
+                  message: `${label} removed`,
+                  icon: "trash-outline",
+                  action: { label: "Undo", onPress: () => setMeal(day, key, removed) },
+                });
+              }}
+              accessibilityRole="button"
               accessibilityLabel={`Remove ${label.toLowerCase()}`}
             >
               <Ionicons name="trash-outline" size={20} color={Colors.textMuted} />
@@ -231,7 +261,7 @@ function RoundButton({
   onPress: () => void;
 }) {
   return (
-    <TouchableOpacity style={styles.roundBtn} onPress={onPress} accessibilityLabel={label}>
+    <TouchableOpacity accessibilityRole="button" style={styles.roundBtn} onPress={onPress} accessibilityLabel={label}>
       <Ionicons name={icon} size={20} color={Colors.text} />
     </TouchableOpacity>
   );
@@ -257,6 +287,22 @@ function Macro({ label, grams, color }: { label: string; grams: number; color: s
 }
 
 const styles = StyleSheet.create({
+  headerBtns: { flexDirection: "row", gap: 10 },
+  badge: {
+    position: "absolute",
+    top: -2,
+    right: -2,
+    minWidth: 20,
+    height: 20,
+    paddingHorizontal: 5,
+    borderRadius: 10,
+    backgroundColor: Colors.ink,
+    borderWidth: 2,
+    borderColor: Colors.primary,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  badgeText: { color: Colors.onPrimary, fontSize: 11, fontWeight: "800" },
   hero: { marginTop: -4, marginBottom: 28 },
   heroBig: { fontSize: 56, fontWeight: "700", color: Colors.onPrimary, letterSpacing: -1.5 },
   heroUnit: { fontSize: 24, fontWeight: "700", letterSpacing: 0 },
