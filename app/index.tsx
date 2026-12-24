@@ -9,7 +9,6 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  useWindowDimensions,
   View,
 } from "react-native";
 
@@ -17,11 +16,12 @@ import { Backdrop } from "@/components/Screen";
 import { Colors, MIN_TAP, Radius, Shadow, Type } from "@/constants/theme";
 import { useApp } from "@/context/AppContext";
 import { errorMessage } from "@/lib/api";
+import { useFrameWidth } from "@/components/AppFrame";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function AuthScreen() {
-  const { width } = useWindowDimensions();
+  const width = useFrameWidth();
   const { user, profile, signIn, signUp } = useApp();
 
   const slideAnim = useRef(new Animated.Value(0)).current;

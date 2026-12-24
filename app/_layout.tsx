@@ -10,6 +10,7 @@ import { GroceryProvider } from "@/context/GroceryContext";
 import { NotificationProvider } from "@/context/NotificationContext";
 import { PlanProvider } from "@/context/PlanContext";
 import { SyncProvider } from "@/context/SyncContext";
+import { AppFrame } from "@/components/AppFrame";
 
 // Always start the stack at the auth screen, which redirects onwards. Without
 // this, the stack would open the first screen listed below (the add-meal modal).
@@ -46,20 +47,22 @@ function UserScopedProviders({ children }: { children: React.ReactNode }) {
 
 export default function RootLayout() {
   return (
-    <AppProvider>
-      <UserScopedProviders>
-        <StatusBar style="dark" />
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            contentStyle: { backgroundColor: Colors.background },
-          }}
-        >
-          <Stack.Screen name="add-meal" options={{ presentation: "modal" }} />
-          <Stack.Screen name="edit-profile" options={{ presentation: "modal" }} />
-          <Stack.Screen name="notifications" options={{ presentation: "modal" }} />
-        </Stack>
-      </UserScopedProviders>
-    </AppProvider>
+    <AppFrame>
+      <AppProvider>
+        <UserScopedProviders>
+          <StatusBar style="dark" />
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              contentStyle: { backgroundColor: Colors.background },
+            }}
+          >
+            <Stack.Screen name="add-meal" options={{ presentation: "modal" }} />
+            <Stack.Screen name="edit-profile" options={{ presentation: "modal" }} />
+            <Stack.Screen name="notifications" options={{ presentation: "modal" }} />
+          </Stack>
+        </UserScopedProviders>
+      </AppProvider>
+    </AppFrame>
   );
 }

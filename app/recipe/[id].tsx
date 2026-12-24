@@ -21,6 +21,7 @@ import { usePlan } from "@/context/PlanContext";
 import { getRecipe, MEAL_TYPES, MealType, Recipe } from "@/data/recipes";
 import { addDays, dayShort, formatLong, toDateKey } from "@/lib/dates";
 import { entryInfo, macroTargets } from "@/lib/nutrition";
+import { FRAME_MAX_WIDTH } from "@/components/AppFrame";
 
 export default function RecipeDetailScreen() {
   const router = useRouter();
@@ -217,73 +218,82 @@ function AddToPlanSheet({
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable accessibilityRole="button" style={styles.scrim} onPress={onClose} accessibilityLabel="Close" />
-      <SafeAreaView edges={["bottom"]} style={styles.sheet}>
-        <View style={styles.grabber} />
-        <Text style={[Type.heading, { marginBottom: 4 }]}>Add to plan</Text>
-        <Text style={[Type.muted, { marginBottom: 16 }]} numberOfLines={1}>{recipe.name}</Text>
-
-        <Text style={styles.sheetLabel}>Day</Text>
-        <View style={styles.dayRow}>
-          {days.map((d, i) => {
-            const active = i === dayIndex;
-            return (
-              <TouchableOpacity
-                key={i}
-                style={[styles.dayChip, active && styles.dayChipActive]}
-                onPress={() => setDayIndex(i)}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
-                accessibilityLabel={i === 0 ? "Today" : formatLong(d)}
-              >
-                <Text style={[styles.dayChipName, active && styles.onInk]}>
-                  {i === 0 ? "Today" : dayShort(d).charAt(0) + dayShort(d).slice(1).toLowerCase()}
-                </Text>
-                <Text style={[styles.dayChipNum, active && styles.onInk]}>{d.getDate()}</Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <Text style={styles.sheetLabel}>Meal</Text>
-        <View style={styles.mealRow}>
-          {recipe.mealTypes.map((m) => {
-            const active = m === meal;
-            return (
-              <TouchableOpacity
-                key={m}
-                style={[styles.mealChip, active && styles.dayChipActive]}
-                onPress={() => setMealType(m)}
-                accessibilityRole="radio"
-                accessibilityState={{ selected: active }}
-              >
-                <Text style={[styles.mealChipText, active && styles.onInk]}>
-                  {MEAL_TYPES.find((t) => t.key === m)!.label}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        <Text style={[styles.replaceNote, !current && { opacity: 0 }]} accessibilityLiveRegion="polite">
-          {sameRecipe
-            ? "Already planned for this slot."
-            : current
-              ? `Replaces ${entryInfo(current).name}.`
-              : " "}
-        </Text>
-
-        <TouchableOpacity
-          style={[styles.addBtn, sameRecipe && { opacity: 0.4 }]}
-          onPress={confirm}
-          disabled={sameRecipe}
+      <View style={styles.modalRoot}>
+        {/* Tapping outside closes. Kept out of the Tab order on the web, where Escape closes. */}
+        <Pressable
           accessibilityRole="button"
-        >
-          <Text style={Type.button}>
-            {current && !sameRecipe ? "Replace" : "Add to"} {dayLabel}
+          style={[StyleSheet.absoluteFill, styles.scrim]}
+          onPress={onClose}
+          accessibilityLabel="Close"
+          focusable={false}
+        />
+        <SafeAreaView edges={["bottom"]} style={styles.sheet}>
+          <View style={styles.grabber} />
+          <Text style={[Type.heading, { marginBottom: 4 }]}>Add to plan</Text>
+          <Text style={[Type.muted, { marginBottom: 16 }]} numberOfLines={1}>{recipe.name}</Text>
+
+          <Text style={styles.sheetLabel}>Day</Text>
+          <View style={styles.dayRow}>
+            {days.map((d, i) => {
+              const active = i === dayIndex;
+              return (
+                <TouchableOpacity
+                  key={i}
+                  style={[styles.dayChip, active && styles.dayChipActive]}
+                  onPress={() => setDayIndex(i)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                  accessibilityLabel={i === 0 ? "Today" : formatLong(d)}
+                >
+                  <Text style={[styles.dayChipName, active && styles.onInk]}>
+                    {i === 0 ? "Today" : dayShort(d).charAt(0) + dayShort(d).slice(1).toLowerCase()}
+                  </Text>
+                  <Text style={[styles.dayChipNum, active && styles.onInk]}>{d.getDate()}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          <Text style={styles.sheetLabel}>Meal</Text>
+          <View style={styles.mealRow}>
+            {recipe.mealTypes.map((m) => {
+              const active = m === meal;
+              return (
+                <TouchableOpacity
+                  key={m}
+                  style={[styles.mealChip, active && styles.dayChipActive]}
+                  onPress={() => setMealType(m)}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: active }}
+                >
+                  <Text style={[styles.mealChipText, active && styles.onInk]}>
+                    {MEAL_TYPES.find((t) => t.key === m)!.label}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+
+          <Text style={[styles.replaceNote, !current && { opacity: 0 }]} accessibilityLiveRegion="polite">
+            {sameRecipe
+              ? "Already planned for this slot."
+              : current
+                ? `Replaces ${entryInfo(current).name}.`
+                : " "}
           </Text>
-        </TouchableOpacity>
-      </SafeAreaView>
+
+          <TouchableOpacity
+            style={[styles.addBtn, sameRecipe && { opacity: 0.4 }]}
+            onPress={confirm}
+            disabled={sameRecipe}
+            accessibilityRole="button"
+          >
+            <Text style={Type.button}>
+              {current && !sameRecipe ? "Replace" : "Add to"} {dayLabel}
+            </Text>
+          </TouchableOpacity>
+        </SafeAreaView>
+      </View>
     </Modal>
   );
 }
@@ -373,8 +383,12 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     marginBottom: 10,
   },
-  scrim: { flex: 1, backgroundColor: "rgba(22,20,18,0.35)" },
+  modalRoot: { flex: 1, justifyContent: "flex-end" },
+  scrim: { backgroundColor: "rgba(22,20,18,0.35)" },
   sheet: {
+    width: "100%",
+    maxWidth: FRAME_MAX_WIDTH, // a modal renders outside the app column on the web
+    alignSelf: "center",
     backgroundColor: Colors.background,
     borderTopLeftRadius: Radius.lg,
     borderTopRightRadius: Radius.lg,

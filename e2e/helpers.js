@@ -35,11 +35,17 @@ async function waitFor(fn, ms = 15_000) {
   return false;
 }
 
-// React Native Web keeps screens it has left in the DOM, just off-screen.
-// The helpers only act on what is on screen.
+// React Native Web keeps screens it has left in the DOM, just off-screen or
+// clipped by the app's column on wide windows. The helpers only act on what is
+// actually visible: the element (or something inside it) is what's drawn at its centre.
 const ON_SCREEN = `(e) => {
   const r = e.getBoundingClientRect();
-  return e.offsetParent !== null && r.width > 0 && r.left >= 0 && r.left < window.innerWidth;
+  if (e.offsetParent === null || r.width === 0 || r.height === 0) return false;
+  const x = r.left + r.width / 2;
+  const y = r.top + Math.min(r.height / 2, 20);
+  if (x < 0 || x >= window.innerWidth || y < 0 || y >= window.innerHeight) return false;
+  const hit = document.elementFromPoint(x, y);
+  return !!hit && (e === hit || e.contains(hit));
 }`;
 
 /** Wraps a page with the actions the tests use. */
@@ -63,7 +69,8 @@ function driver(page) {
    * `contains` matches part of the text (for buttons that start with an icon).
    */
   async function click(text, { contains = false } = {}) {
-    const ok = await page.evaluate(
+    const tryClick = () =>
+      page.evaluate(
       (t, contains, src) => {
         const onScreen = new Function(`return ${src}`)();
         const roles = ["button", "radio", "tab", "link", "checkbox", "switch"].map((r) => `[role="${r}"]`).join(",");
@@ -82,6 +89,8 @@ function driver(page) {
       contains,
       ON_SCREEN,
     );
+    // Retry briefly: the target may still be animating in, or be under a toast.
+    const ok = await waitFor(tryClick, 6000);
     if (!ok) throw new Error(`Nothing clickable on screen called "${text}"`);
     await sleep(600);
   }

@@ -234,6 +234,7 @@ describe("config", () => {
       jwtSecret: base.JWT_SECRET,
       corsOrigins: [],
       trustProxy: 0,
+      authAttemptsPer15Min: 20,
     });
     const c = loadConfig({ ...base, PORT: "10000", CORS_ORIGINS: "https://a.example, https://b.example", TRUST_PROXY: "1" });
     expect(c).toMatchObject({ port: 10000, corsOrigins: ["https://a.example", "https://b.example"], trustProxy: 1 });
@@ -243,5 +244,6 @@ describe("config", () => {
     expect(() => loadConfig({})).toThrow(/DATABASE_URL[\s\S]*JWT_SECRET/);
     expect(() => loadConfig({ ...base, JWT_SECRET: "short" })).toThrow(/at least 32/);
     expect(() => loadConfig({ ...base, TRUST_PROXY: "yes" })).toThrow(/TRUST_PROXY/);
+    expect(() => loadConfig({ ...base, AUTH_ATTEMPTS_PER_15_MIN: "0" })).toThrow(/AUTH_ATTEMPTS/);
   });
 });

@@ -62,6 +62,7 @@ The API ships as a Docker image (`Dockerfile`). It applies new migrations when i
 | `PORT` | Port to listen on (default 4000; hosts usually set it) |
 | `CORS_ORIGINS` | Comma-separated addresses of the web app allowed to call the API. Native apps don't need this. |
 | `TRUST_PROXY` | Number of proxies in front of the API: `1` on Render and similar hosts, so the login rate limit applies to each real client, not to the host's proxy |
+| `AUTH_ATTEMPTS_PER_15_MIN` | Login and sign-up attempts allowed per address per 15 minutes (default 20). Set it higher in your local `.env` so the browser tests aren't blocked. |
 
 To try the production image locally against the Docker database:
 
