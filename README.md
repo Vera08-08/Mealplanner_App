@@ -25,6 +25,28 @@ In the output, you'll find options to open the app in a
 
 You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
 
+## Testing
+
+| Command | What it checks | Needs |
+| --- | --- | --- |
+| `npm test` | Unit tests in `test/unit/`: dates, nutrition maths, grocery list building, reminder scheduling, recipe data, and the offline sync queue | Nothing |
+| `npm run test:server` | API tests in `server/test/`, run against an in-memory Postgres | Nothing |
+| `npm run test:e2e` | Browser tests in `e2e/` that click through the web app against the real API and database: sign-up, sync, second device, offline queue, reminders, toasts, profile editing | The three services below, plus Google Chrome |
+| `npm run test:all` | All three in turn | As above |
+
+To run the browser tests, start these first, each in its own terminal:
+
+```bash
+server/scripts/start-db.sh     # Postgres in Docker
+npm --prefix server run dev    # API on :4000
+npx expo start --web           # app on :8081
+```
+
+- `npm run test:e2e -- sync` runs only the files whose names contain "sync".
+- If Chrome isn't in the usual place, set `CHROME_PATH`.
+- Test accounts use `e2e-…@example.com` and are deleted after each run.
+- When a test fails, a screenshot is saved in `e2e/screenshots/`.
+
 ## Get a fresh project
 
 When you're ready, run:
